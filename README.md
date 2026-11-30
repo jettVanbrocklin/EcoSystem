@@ -2,6 +2,8 @@
 
 A reproducible local CPU experiment that predicts `health_class` from eight simulated environmental readings and three context fields. The core workflow (Steps 1–13) includes data auditing, leakage-safe preprocessing, baseline comparisons, a checked NumPy softmax implementation, bounded model selection, development robustness, one final test evaluation, and offline CSV inference.
 
+For an explanation of each stage, see [the thirteen step guides](./docs/steps/README.md). Each separate document covers its goal, methods, role in the pipeline, and links to the relevant repository resources.
+
 The selected model is an **unweighted depth-6 Gini decision tree with minimum five rows per leaf**, seed 42. Its complete pipeline was fitted on all 2,000 training records and frozen before evaluating the 500-record test split once. This is an educational synthetic-data experiment, not validated real-plant diagnosis; the tree's probabilities are poorly calibrated.
 
 ## Results
@@ -94,6 +96,7 @@ All **47 tests**, all **six fresh-kernel notebook executions**, and dependency v
 | --- | --- |
 | [src/](./src/) | Shared local data, pipeline, modeling, diagnostics, inference, and reproduction commands |
 | [tests/](./tests/) | Synthetic fixtures and focused metric/pipeline/boundary/inference checks |
+| [docs/steps/](./docs/steps/) | Separate explanations of all thirteen completed pipeline steps |
 | [examples/](./examples/) | Feature-only inference input |
 | [data/raw/](./data/raw/) | Local preserved snapshot, source card, and manifest (ignored) |
 | [data/processed/](./data/processed/) | Local memberships and intermediate predictions (ignored) |
