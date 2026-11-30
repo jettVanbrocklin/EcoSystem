@@ -2,6 +2,14 @@
 
 Run these PowerShell commands from the repository root, the folder containing [README.md](./README.md). The existing environment is one directory above it. The verified setup uses Python 3.11.5 and CPU computation.
 
+The core workflow is now complete. Commands in the numbered development sections below document the original stage order; running those generators in place would change dependencies referenced by the frozen final manifest. To reproduce the finished project, use the disposable-copy workflow instead:
+
+```powershell
+& ../.venv/Scripts/python.exe -m src.reproduce_project
+```
+
+It runs all six notebooks in fresh offline kernels using local copies, rechecks development metrics, replays final predictions without new inference, and verifies an exact all-training refit without reopening the test table. Add `--update-notebooks` to refresh notebook outputs only after all checks pass. [The reproducibility guide](./reports/REPRODUCIBILITY.md) explains scope and saved evidence. Inference commands and cached final reporting remain safe to run against the finished bundle.
+
 ## Use the existing environment
 
 ```powershell
@@ -119,6 +127,81 @@ Read [SOFTMAX_MATH.md](./reports/SOFTMAX_MATH.md), then execute [02b_softmax_mat
 
 [The measured summary](./reports/softmax_math_summary.json) records objective/probability gaps, optimizer history, regularization scaling, precision, seeds, package versions, and source/membership hashes. The command updates the generated numerical section of the derivation report and a convergence plot. [The educational artifact](./models/educational_softmax.joblib) contains its own training-fitted preprocessing, NumPy parameters, class mapping, and lambda; it does not overwrite any Step 7 candidate. Validation is only a numerical comparison, never an optimizer stopping/tuning input, and the test table is not loaded.
 
+## Run the declared development search
+
+```powershell
+& ../.venv/Scripts/python.exe -m src.select_model
+& ../.venv/Scripts/python.exe -m unittest discover -s tests -v
+$env:JUPYTER_PATH = (Join-Path $PWD '.jupyter/share/jupyter')
+& ../.venv/Scripts/python.exe -m jupyter nbconvert --execute --to notebook --inplace --ExecutePreprocessor.kernel_name=ecosystem-local notebooks/02c_model_selection.ipynb
+```
+
+[The saved protocol](./reports/SELECTION_PROTOCOL.json) declares 22 candidates before execution: two dummy references, four logistic C values and six tree structures, with unweighted/balanced variants for learned models. [The selection module](./src/select_model.py) performs 132 CPU fits with one BLAS thread: five shared stratified folds inside development-train and one full development fit per candidate. Complete preprocessing is independently fitted each time. Selection uses mean CV macro F1 with the existing 0.005 tolerance and simplicity ordering; fixed validation results provide a development check. No grid expansion follows observed scores.
+
+[The report](./reports/MODEL_SELECTION.md), [CSV](./reports/model_selection.csv), and [full summary](./reports/model_selection.json) freeze the selected configuration, features, preprocessing, fold membership/results, weighting comparison, hashes, warnings, versions, and artifact identity. The selected unweighted depth-6 tree with minimum five rows per leaf has mean CV macro F1 0.6060 and validation macro F1 0.6369. Its poor log loss (2.0644) is explicitly discussed. [The development pipeline](./models/selected_development_pipeline.joblib) is fitted on 1,600 rows and reload-verified; [validation predictions](./data/processed/selected_validation_predictions.csv) and the selection figure are regenerated locally. Earlier candidate pipelines remain unchanged.
+
+[The executed notebook](./notebooks/02c_model_selection.ipynb) runs the same workflow with network connections blocked and a guard rejecting test-table loading. Raw source, membership, and earlier model hashes are checked before/after. Next is Step 10 development robustness. The all-training final artifact and one-time test evaluation remain Step 11.
+
+## Check development robustness
+
+```powershell
+& ../.venv/Scripts/python.exe -m src.robustness
+& ../.venv/Scripts/python.exe -m unittest discover -s tests -v
+$env:JUPYTER_PATH = (Join-Path $PWD '.jupyter/share/jupyter')
+& ../.venv/Scripts/python.exe -m jupyter nbconvert --execute --to notebook --inplace --ExecutePreprocessor.kernel_name=ecosystem-local notebooks/02d_robustness.ipynb
+```
+
+[The robustness protocol](./reports/ROBUSTNESS_PROTOCOL.json) fixes split seeds 42, 43, and 44 and the exact Step 9 model parameters. [The module](./src/robustness.py) reconstructs the original provided training table from verified development partitions, then makes six fresh full/numeric-only pipeline fits. Model seed remains 42. Numeric-only drops categorical transformation before fitting and uses exactly eight transformed sensor features. Every fit learns its own imputation/scaling/encoding. Seed 42 exactly reproduces original membership and saved-model probabilities; alternate splits do not overwrite saved memberships. Their overlapping samples make them development diagnostics, not independent holdouts.
+
+[The report](./reports/ROBUSTNESS.md), [JSON](./reports/robustness.json), [comparison CSV](./reports/robustness.csv), and [subgroup CSV](./reports/robustness_subgroups.csv) save every seed, paired feature comparison, original-validation plant-type/habitat supports and flags, per-class metrics, stress error counts, settings, memberships, versions, and protected hashes. [All validation predictions](./data/processed/robustness_validation_predictions.csv) and [original full-model errors](./data/processed/robustness_original_validation_errors.csv) remain generated local files. The latter excludes the score label and retains allowed predictors for inspection. No model artifact is rewritten by robustness.
+
+[The reviewed decision](./reports/ROBUSTNESS_DECISION.md) retains the selected full-feature tree: full-model mean macro F1 0.6328 (range 0.6182–0.6432) versus numeric-only mean 0.6148, with substantial subgroup uncertainty and poor log loss. Do not choose a best seed or interpret the reported SD as a confidence interval. [The notebook](./notebooks/02d_robustness.ipynb) executes with network connections blocked and rejects test-table loading. Step 11 remains the all-training refit and declared one-time final evaluation.
+
+## Freeze and evaluate once, then replay final evidence
+
+```powershell
+& ../.venv/Scripts/python.exe -m src.final_evaluation
+$env:JUPYTER_PATH = (Join-Path $PWD '.jupyter/share/jupyter')
+& ../.venv/Scripts/python.exe -m jupyter nbconvert --execute --to notebook --inplace --ExecutePreprocessor.kernel_name=ecosystem-local notebooks/03_final_evaluation.ipynb
+```
+
+[The final protocol](./reports/FINAL_EVALUATION_PROTOCOL.json) was saved before test evaluation. On an initial run without final evidence, [the module](./src/final_evaluation.py) fits the selected tree and declared majority/prior/C=1 logistic references on all 2,000 training rows. It verifies serialization, freezes four local artifacts under [models/](./models/), and writes [the manifest](./reports/final_model_manifest.json) with parameters, fitted preprocessing, mappings, feature names, versions, timestamps, code/source/development hashes, and artifact identity. Only then does it load the 500-record test table once and predict with each frozen pipeline. The executed initial stage blocked network connections and audited this load order.
+
+[The start marker](./reports/final_evaluation_started.json) precedes test loading. [The observation checkpoint](./reports/final_evaluation_observations.json) binds [fixed per-record predictions](./reports/final_test_predictions.csv) and distribution summaries to that run. On every later call, the command reuses saved evidence without fitting, test-table loading, model loading, or inference. A partial started stage without a complete checkpoint refuses to reopen test automatically. Preserve the manifest, markers, checkpoint, predictions, frozen artifacts, and hash-bound upstream dependencies together; rerunning earlier development stages in place can invalidate the frozen hash binding. Use a separate working copy for new development experiments.
+
+[The report](./reports/FINAL_EVALUATION.md), [complete JSON](./reports/final_evaluation.json), [CSV](./reports/final_evaluation.csv), and three plots are regenerated from saved evidence. [The diagnostic module](./src/final_diagnostics.py) implements fixed-bin one-vs-rest reliability with Wilson bars, paired seed-42 row bootstrap (2,000 resamples), and descriptive train/test differences. No calibrator or test-based model change occurs. Selected macro F1 is 0.5853 (95% percentile interval 0.5333–0.6342), accuracy 0.6180 (0.5760–0.6600), balanced accuracy 0.5845, and log loss 1.7668. The tree has better class F1 than the declared references but poorer log loss than logistic and prior probabilities. Intervals are conditional on fixed predictions and synthetic data, excluding fitting/selection uncertainty.
+
+[The final notebook](./notebooks/03_final_evaluation.ipynb) requires the saved checkpoint, then runs fresh-kernel replay with network access, data loading, fitting, model loading, and prediction methods blocked. It embeds interpreted confusion matrices, reliability plots, and distribution diagnostics, and verifies original artifact/evidence hashes remain unchanged. All 41 tests pass. Step 12 will add the offline CSV inference entry point using [the final selected pipeline](./models/final_selected_pipeline.joblib).
+
+## Use the frozen model for offline CSV inference
+
+```powershell
+& ../.venv/Scripts/python.exe -m src.predict --export-metadata
+& ../.venv/Scripts/python.exe -m src.predict --input examples/plant_measurements.csv
+& ../.venv/Scripts/python.exe -m src.verify_inference
+```
+
+[The entry point](./src/predict.py) loads [the unchanged final selected pipeline](./models/final_selected_pipeline.joblib) with [adjacent metadata](./models/final_selected_pipeline.metadata.json), checking SHA-256, runtime versions, settings, features, classes, and fitted preprocessing. Metadata export reads the frozen manifest only; repeating export verifies the existing file. Prediction requires no raw data, saved splits, or final-report/test dependencies. The project source package and recorded environment remain required to unpickle and run the pipeline. Optional `--model` and `--metadata` arguments select another copy of the bundle.
+
+All eleven predictor columns must be present, in any order. Blank/standard CSV missing tokens use training-fitted numeric medians or categorical modes; unseen categories are ignored by the frozen one-hot encoder. Extra labels/IDs are dropped, units are not converted, and decisions use ordinary argmax. Missing/duplicate/empty headers, malformed row widths, empty inputs, nonnumeric sensor values, and infinities give clear errors. Output columns are one-based parsed `row_number`, `predicted_class`, and healthy/moderate/high probability columns in fixed order. See [the complete contract and Python API](./reports/INFERENCE.md).
+
+To save a new output file, append `--output predictions.csv`; existing files are refused rather than overwritten. [The handcrafted example](./examples/plant_measurements.csv) has no target, score, or ID. [Its saved output](./reports/inference_example_predictions.csv) is healthy with probabilities approximately 0.5740/0.3857/0.0404. This demonstrates inference, not a real-plant diagnosis or calibrated risk.
+
+[The verifier](./src/verify_inference.py) compares the frozen pipeline in its process against a fresh CLI subprocess on valid, missing-value, and unseen-category rows. The subprocess blocks network connections, dataset loaders, and fitting. Labels and probabilities match exactly, fitted state is unchanged, and model/final-evidence hashes are preserved in [the verification summary](./reports/inference_verification.json). All 46 tests pass. Step 13 remains interpretation, documentation, and reproducibility review.
+
+## Interpretation and final checks
+
+```powershell
+& ../.venv/Scripts/python.exe -m src.interpret_model
+& ../.venv/Scripts/python.exe -m src.verify_inference
+& ../.venv/Scripts/python.exe -m unittest discover -s tests -v
+& ../.venv/Scripts/python.exe -m pip check
+```
+
+[The interpretation command](./src/interpret_model.py) uses the saved development model and original 400-row validation partition for ten seed-42 raw-column permutations; it never accesses test rows or tunes the model. It also aggregates frozen final-tree Gini importance back to the eleven original predictors. [The report](./reports/INTERPRETATION.md), [JSON](./reports/interpretation.json), and [CSV](./reports/feature_importance.csv) explain the methods, correlation/coefficient instability, predictive-versus-causal interpretation, and complete limitations. Shuffle SD is descriptive variability, not a confidence interval.
+
+The six-notebook order is audit, fixed comparison, softmax math, declared selection, robustness, and final saved-evidence replay. Every notebook is restarted and executed from top to bottom by [the reproduction command](./src/reproduce_project.py); [machine-readable results](./reports/reproducibility.json) verify development selection, robustness, final metrics, and the all-training tree refit while preserving original data/model/report hashes. [The project report](./reports/PROJECT_REPORT.md) records completion and the final configuration.
+
 ## Reproducibility and local outputs
 
 [src/config.py](./src/config.py) defines the project root and split/model/bootstrap seeds, all initially 42. Use these constants explicitly in future splitters, randomized models, and `numpy.random.default_rng`; a shared constant alone does not seed future algorithms automatically. The notebook demonstrates a seeded generator and prints the settings.
@@ -131,10 +214,10 @@ Read [SOFTMAX_MATH.md](./reports/SOFTMAX_MATH.md), then execute [02b_softmax_mat
 | [data/processed/](./data/processed/) | Derived data and saved split membership; regenerate from raw data using the later data workflow. |
 | [notebooks/](./notebooks/) | Ordered, restartable analysis notebooks. |
 | [src/](./src/) | Importable shared project code and seed configuration. |
-| [models/](./models/) | Future serialized pipelines and metadata; regenerate through the later training workflow. |
+| [models/](./models/) | Local development and frozen final pipelines; preserve final artifacts with their hash-bound manifest and evidence. |
 | [reports/](./reports/) | Project explanation, environment snapshots, and metadata examples. |
 | [reports/figures/](./reports/figures/) | Generated plots; regenerate from the later analysis/evaluation notebooks. |
 
-[.gitignore](./.gitignore) keeps caches, environments, downloaded data, fitted models, generated figures, and per-run output directories local. Directory placeholders remain tracked. Training and inference commands will be documented when those workflows exist.
+[.gitignore](./.gitignore) keeps caches, environments, downloaded data, fitted models/adjacent metadata, generated figures, and per-run output directories local. Directory placeholders remain tracked. The training, final-evidence replay, and inference commands above document the implemented workflows.
 
 JAX and Optax are deliberately deferred: they are optional and are not required for the scikit-learn CPU workflow. NumPy is available for the optional mathematical implementation. If JAX is added later, verify Windows/Python compatibility and CPU execution before adopting the assignment pins, and enable x64 before creating arrays for numerical gradient checks.

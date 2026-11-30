@@ -1,0 +1,2 @@
+row_number,predicted_class,probability_healthy,probability_moderate_stress,probability_high_stress
+1,healthy,0.5739910313901345,0.38565022421524664,0.04035874439461883

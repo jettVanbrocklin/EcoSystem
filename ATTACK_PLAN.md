@@ -103,63 +103,72 @@ Complete the explanation first. The implementation exercise below is optional an
 
 ## 9. Tune a small, declared search and select the model
 
-- [ ] Use the fixed validation split for the first working comparison. Declare a compact search before running it: for example logistic `C` in `{0.01, 0.1, 1, 10}` and tree `max_depth` in `{2, 4, 6}` with `min_samples_leaf` in `{1, 5}`.
-- [ ] If results are sensitive to the split, use stratified 5-fold cross-validation inside development-train for those candidates, then use the reserved validation portion as the development check. Fit all transformations separately within each fold.
-- [ ] Select using the declared macro-F1 rule. Use validation log loss and class-specific behavior to explain the result; do not switch the primary metric after seeing a preferred outcome.
-- [ ] If imbalance is material, compare class weighting as a documented validation experiment. Keep the ordinary argmax decision rule unless a separate cost-based rule is explicitly defined and validated.
-- [ ] Investigate suspiciously perfect results for leakage or deterministic labeling. Accept a modest result if it is honestly evaluated; do not expand the search just to obtain a desired score.
-- [ ] Record the final feature list, preprocessing, model settings, selection rationale, and development results before opening the test results.
+- [x] Preserve the initial fixed-validation comparison and declare [a compact search protocol](./reports/SELECTION_PROTOCOL.json) before execution: logistic `C` in `{0.01, 0.1, 1, 10}` and tree `max_depth` in `{2, 4, 6}` with `min_samples_leaf` in `{1, 5}`, unweighted/balanced variants, and two dummy references. Total: 22 candidates and 132 pipeline fits; no search expansion.
+- [x] Adopt stratified 5-fold CV upfront inside the 1,600 development-training rows because one split with 48 healthy validation records cannot establish stable superiority. Use shared seed-42 folds and fresh complete pipelines in each fold; retain the 400-row fixed validation check. Explicit split-seed sensitivity remains Step 10.
+- [x] Apply the declared macro-F1 tolerance/simplicity rule to mean CV scores: select the unweighted depth-6 tree with minimum five rows per leaf. Mean CV macro F1 is 0.6060 (fold SD 0.0132); validation macro F1 is 0.6369, accuracy 0.6625. Explain poor validation log loss (2.0644) and per-class behavior without changing the primary metric.
+- [x] Compare balanced weighting for every learned configuration. Weighting helps some shallower/strongly regularized models but does not win overall. Keep ordinary argmax decisions; no threshold or calibration search was added.
+- [x] Check the bounded results for perfect scores; none occur. Preserve the predictor allowlist and label/ID exclusions, source/membership hashes, and prior model artifacts. Offline execution rejects test-table loading and network access.
+- [x] Save [the final development configuration and rationale](./reports/MODEL_SELECTION.md), [complete results and artifact metadata](./reports/model_selection.json), [CSV comparison](./reports/model_selection.csv), and [executed notebook](./notebooks/02c_model_selection.ipynb). The selected development pipeline fits 1,600 rows; all-training refit and test evaluation remain Step 11.
 
-**Output:** a selected configuration with a bounded local compute cost. Course connections: lecture Section 6.8, [Assignment 3, Q4–Q5](./Assigments/assignment_3_3.py), and the regularization/conditioning work in [Assignment 2, Q9–Q11](./Assigments/assignment_2_1.py).
+**Output completed:** a selected configuration with a bounded local compute cost, full fold/validation results, and an offline-executed notebook. All 32 tests pass. Test results remain unopened. Next: Step 10, development robustness. Course connections: lecture Section 6.8, [Assignment 3, Q4–Q5](./Assigments/assignment_3_3.py), and the regularization/conditioning work in [Assignment 2, Q9–Q11](./Assigments/assignment_2_1.py).
 
 ## 10. Check robustness on development data
 
-- [ ] Repeat the selected configuration's development evaluation across a few declared split seeds, such as 42, 43, and 44. Record variability without selecting the best seed for reporting.
-- [ ] Report validation metrics by plant type or habitat with subgroup sample counts; flag small groups whose estimates are unstable.
-- [ ] Compare the full predictor set against numeric sensors only, using the same splits. Explain whether context features dominate the synthetic task.
-- [ ] Inspect validation errors between `moderate_stress` and `high_stress`. Discuss what missed stress and false alarms would mean, without claiming field validity.
-- [ ] Record whether these checks support the chosen model. If they motivate a change, complete and document that change before final test evaluation.
+- [x] Declare [the robustness protocol](./reports/ROBUSTNESS_PROTOCOL.json), then evaluate the fixed selected configuration on split seeds 42, 43, and 44, keeping model seed 42. Full-model macro F1 ranges from 0.6182 to 0.6432 (mean 0.6328, sample SD 0.0130). Report every seed; original seed-42 membership and selected probabilities are reproduced exactly. Overlapping splits are development diagnostics, not independent holdouts.
+- [x] Report original-validation metrics by all eight plant types and six habitats, with group sizes and per-class supports. Flag groups below 30 records or any class support below 10; hydroponic has only 22 records, including two healthy. Preserve [full subgroup results](./reports/robustness_subgroups.csv).
+- [x] Compare full and numeric-only predictors with fresh training-fitted preprocessing on each identical split (six fits total). Numeric-only mean macro F1 is 0.6148; full-minus-numeric gains are +0.0118, +0.0194, and +0.0226. Context provides a modest consistent gain in these checks; most performance survives its removal.
+- [x] Inspect original validation errors and save directed counts for all six evaluations. The original model calls 46/166 high-stress records moderate and 43/186 moderate records high; four high and 22 moderate records are called healthy, while 20/48 healthy records are flagged stressed. Discuss response delays/false alarms and poor probability quality without asserting real-plant validity.
+- [x] Record [the reviewed decision](./reports/ROBUSTNESS_DECISION.md): retain the Step 9 full-feature tree, parameters, preprocessing, and argmax rule. No new tuning, threshold, calibration, weighting, feature, or seed choice is made. Preserve source, saved memberships, Step 9 outputs, and fitted artifacts; test results remain unopened.
 
-**Output:** a short robustness section. Connect the per-class discussion to lecture Example 8.4.2 and the base-rate calculation in [Assignment 2, Q5](./Assigments/assignment_2_1.py).
+**Output completed:** [robustness report](./reports/ROBUSTNESS.md), [complete metrics/settings/memberships/hashes](./reports/robustness.json), [comparison CSV](./reports/robustness.csv), and [offline-executed notebook](./notebooks/02d_robustness.ipynb). All 35 tests pass. Next: Step 11, all-training refit and one-time final test evaluation. The per-class discussion connects to lecture Example 8.4.2 and the base-rate calculation in [Assignment 2, Q5](./Assigments/assignment_2_1.py).
 
 ## 11. Refit, freeze, and evaluate on the test split
 
-- [ ] Refit the selected pipeline on all 2,000 provided training rows, if that count is confirmed, using the already selected settings.
-- [ ] Freeze the artifact, class mapping, feature list, and metadata. Also declare any baseline configurations to include in the final comparison; fit them using training data only.
-- [ ] Start `notebooks/03_final_evaluation.ipynb` and run one final evaluation stage on the reserved test data for the frozen model and declared baselines.
-- [ ] Save accuracy, macro F1, per-class precision/recall/F1 and support, log loss, and a labeled confusion matrix. Include balanced accuracy if imbalance warrants it.
-- [ ] Inspect probability reliability with per-class reliability plots and report uncertainty from the small test sample. Do not fit a calibrator on the test labels; any calibration must have been chosen using development data.
-- [ ] If practical, bootstrap the fixed test predictions with a seeded procedure to estimate confidence intervals for accuracy and macro F1. Describe these as uncertainty conditional on this dataset/model, not proof of real-world performance.
-- [ ] Now summarize test class balance and train/test distribution differences as reporting diagnostics. Do not use these observations to retune the model and reuse the same test set as independent evidence.
-- [ ] Save metrics, predictions, figures, and the exact model/data metadata. If final results disappoint, report that outcome; a changed model needs a newly justified evaluation protocol.
+- [x] Refit the selected full-feature, unweighted depth-6 tree with minimum five rows per leaf and model seed 42 on all 2,000 provided training rows, preserving the selected settings.
+- [x] Save [the final protocol](./reports/FINAL_EVALUATION_PROTOCOL.json) before evaluation. Fit hard-majority, prior-probability, and original C=1 logistic reference pipelines on training only. Freeze all four artifacts, preprocessing state, parameters, mappings, feature names, versions, source/code/development hashes, and serialization checks in [the manifest](./reports/final_model_manifest.json) before loading test.
+- [x] Perform one audited final stage with network blocked: test table loaded once, after freeze. Preserve a start marker and hash-bound observation checkpoint. [The executed final notebook](./notebooks/03_final_evaluation.ipynb) replays saved evidence with data loading, fitting, model loading, and inference blocked.
+- [x] Save all metrics and labeled confusion matrices for the four frozen pipelines. Selected test macro F1 is 0.5853, accuracy 0.6180, balanced accuracy 0.5845, and log loss 1.7668. Per-class recalls are healthy 0.4906, moderate stress 0.6610, and high stress 0.6019.
+- [x] Inspect fixed-bin one-vs-rest reliability plots with counts and Wilson uncertainty bars. The selected tree has 14 zero true-label probabilities; its high-stress bin with mean probability 0.983 has observed frequency 0.775 (n=80). Report poor probability quality; no calibrator is fitted.
+- [x] Use 2,000 paired ordinary row-bootstrap resamples of saved test predictions, seed 42. Selected 95% percentile intervals are macro F1 [0.5333, 0.6342] and accuracy [0.5760, 0.6600]. Explain conditional synthetic-sample uncertainty and omitted fitting/selection uncertainty.
+- [x] Report test class counts 53/236/211 and train/test diagnostics after freeze/prediction. Numeric absolute mean shifts are below 0.10 training SD; category total variations are 0.0445/0.0300/0.0405 with no unseen test categories. Do not infer equivalence or retune from these observations.
+- [x] Save [complete final metrics](./reports/final_evaluation.json), [fixed per-record predictions](./reports/final_test_predictions.csv), [CSV comparison](./reports/final_evaluation.csv), plots, and exact provenance. Report lower test than original validation macro F1 and poor log loss without changing the model. Future changes require a newly justified evaluation protocol.
 
-**Output:** a frozen final comparison and final metrics. Reusing saved predictions for reporting or bootstrap calculations does not create another model-selection round. Lecture Section 6.8.1 is the governing evaluation protocol.
+**Output completed:** [frozen final comparison/report](./reports/FINAL_EVALUATION.md), final training-fitted pipelines, complete metrics/provenance, and a fresh-kernel replay notebook. All 41 tests pass. Reusing saved predictions for reporting/bootstrap does not create another selection round. Next: Step 12, local inference. Lecture Section 6.8.1 governs the evaluation boundary.
 
 ## 12. Save and use the model locally
 
-- [ ] Save the complete preprocessing-plus-classifier pipeline together with joblib and save metadata alongside it, including package versions, data revision, feature names, classes, seed, and selection settings.
-- [ ] Implement a local inference entry point that accepts the documented predictor columns from a CSV and returns a predicted class plus all three class probabilities.
-- [ ] Add clear errors for missing required columns and invalid numeric inputs; document how missing values and unseen categories are handled.
-- [ ] Reload the saved artifact in a fresh process and verify predictions match the original fitted pipeline on the same example rows.
-- [ ] Demonstrate a prediction using a valid example record with no target, score, or ID required as an input.
-- [ ] Verify loading and inference work without internet access, and record the commands needed to reproduce them from the repository root.
+- [x] Reuse [the complete frozen selected pipeline](./models/final_selected_pipeline.joblib) without refitting and export [adjacent metadata](./models/final_selected_pipeline.metadata.json) from the frozen manifest. Record runtime versions, dataset revision/source hashes, raw/transformed features, class mapping, seed, parameters, preprocessing state, fit rows, and artifact/manifest hashes.
+- [x] Implement [the local CSV entry point](./src/predict.py), returning parsed row order, predicted class, and three explicitly ordered probabilities. Inference requires the pipeline/metadata and project code/environment, with no raw-data or final-test dependencies.
+- [x] Reject missing/duplicate/empty headers, empty tables, malformed row widths, nonnumeric numeric values, and infinities. Document frozen median/mode imputation, unknown-category encoding, ignored extras/labels/IDs, no unit conversion, ordinary argmax, and refusal to overwrite outputs.
+- [x] Verify a fresh CLI process against the frozen pipeline on a three-row feature-only batch: valid row, missing values, and unseen categories. Labels and all probabilities agree exactly; fitted state and saved artifacts/evidence remain unchanged.
+- [x] Save [a valid handcrafted example](./examples/plant_measurements.csv) without target, score, or ID, plus [its prediction](./reports/inference_example_predictions.csv): healthy with probabilities 0.5740/0.3857/0.0404 in healthy/moderate/high order. This is a contract demonstration, not a validated diagnosis.
+- [x] Execute [the reproducible verifier](./src/verify_inference.py) with network, dataset loading, and fitting blocked in the fresh subprocess. Save [verification evidence](./reports/inference_verification.json) and [usage/input/output documentation](./reports/INFERENCE.md), including repository-root commands.
 
-**Output:** a reusable local model and an offline inference example. A hosted service or user interface is outside the current project scope.
+**Output completed:** a reusable hash-checked local model/metadata bundle, offline CSV/programmatic inference, example inputs/predictions, and fresh-process exact-match evidence. All 46 tests pass. Final test evidence remains unchanged. Next: Step 13, interpretation/documentation/reproducibility. A hosted service or user interface is outside the current project scope.
 
 ## 13. Finish the explanation and reproducibility checks
 
-- [ ] Explain logistic coefficients or compute appropriate importance measures. Discuss coefficient instability with correlated predictors and distinguish predictive association from causation.
-- [ ] Write the limitations: synthetic/deterministic labels, excluded score leakage, limited sample size, unobserved plant problems, and the need for independent real-plant validation.
-- [ ] Update [README.md](./README.md) to reflect the selected dataset and implemented workflow; its current planning-stage text predates the choices in [PLAN.md](./PLAN.md).
-- [ ] Document local setup, dataset acquisition, notebook execution order, training, evaluation, and inference commands, distinguishing one-time downloads from offline steps.
-- [ ] Restart every notebook kernel and run all cells in order. Confirm figures have labeled axes, metrics have class labels, and each figure/table has a short interpretation.
-- [ ] Reproduce the core workflow from local raw data in a clean process with recorded dependencies and seeds. Check that training does not implicitly download anything.
-- [ ] Confirm the saved model, metrics, report, and notebook outputs describe the same final configuration and dataset revision.
-- [ ] Review Git changes and save an intentional project checkpoint, leaving temporary files and local environments out of the commit.
+- [x] Compute raw-column development-validation permutation importance (10 seed-42 shuffles) and aggregated frozen final-tree Gini importance in [the interpretation report](./reports/INTERPRETATION.md). Explain different model/data scopes, correlated/redundant predictors, logistic coefficient instability, and predictive versus causal interpretation.
+- [x] Document synthetic/deterministic labels, score leakage exclusions, small minority/subgroup samples, uncertain sensor units/calibration, missing plant conditions, lack of persistent plant/time IDs, poor probability quality, and need for independently labeled external validation.
+- [x] Replace the README template with [completed project documentation](./README.md): actual dataset/revision, features/classes, model/design, final metrics/uncertainty, commands, notebook order, repository contents, and limitations. Do not invent a dataset license, sampling frequency, or real-plant validity.
+- [x] Document one-time setup/downloads versus offline development, frozen reporting, inference, and reproduction in [LOCAL_SETUP.md](./LOCAL_SETUP.md) and [the reproducibility guide](./reports/REPRODUCIBILITY.md). Preserve final hash bindings by regenerating development in disposable copies.
+- [x] Restart and run all six notebooks from top to bottom in fresh offline kernels, save updated executed notebooks, and retain visible guards/audits. Review labeled axes/classes, supports, and accompanying interpretations. All six pass without reopening test.
+- [x] Reproduce all 22 search candidates, validation metrics, and six robustness evaluations from local training data; replay final metrics exactly from fixed predictions. In a separate clean process, refit the selected tree on all 2,000 training rows and verify exact preprocessing, tree structure/values, and training probabilities. No training download or new test inference occurs.
+- [x] Save [machine-readable reproduction evidence](./reports/reproducibility.json) with notebook executions, exact-match checks, interpreter, and original protected hashes. Confirm the selected parameters, raw/transformed features, class order, seed, revision, model artifacts, and final reporting agree. Original model/data/report bytes remain unchanged.
+- [x] Review and save a local project Git checkpoint containing intentional source, tests, protocols, reports, final saved predictions, examples, and executed notebooks. Keep raw/processed data, fitted models, figures, temporary copies, caches, and environments ignored. No remote publication is part of this step.
 
-**Output:** a reproducible local project with an interpretable final report. Lecture Appendix C.6–C.8 explains reproducibility and the expectation to interpret outputs.
+**Output completed:** a reproducible local project, interpreted/limited final report, six freshly executed notebooks, verified frozen evidence, and an intentional local checkpoint. All 47 tests pass, `pip check` reports no broken requirements, and all six notebooks reproduce offline. Core Steps 1–13 are complete. Lecture Appendix C.6–C.8 explains reproducibility and the expectation to interpret outputs.
 
 ## Optional extensions after the core workflow works
+
+| Extension | Final status |
+| --- | --- |
+| Optimizer experiment | Explicitly deferred; the optional NumPy/L-BFGS equivalence experiment already covers the core math verification. |
+| Generative LDA/GDA comparison | Explicitly deferred; no new model selection is justified on the used final test set. |
+| PCA experiment | Explicitly deferred; not required for the selected tabular workflow. |
+| Small neural network | Explicitly deferred; outside the bounded completed core experiment. |
+
+The unchecked implementation boxes below describe these deferred ideas, not incomplete core requirements.
 
 Mark each extension as completed or explicitly deferred. None is required to finish the core classification project, and all model comparisons must stay within the development-data protocol if the final test has not yet been opened.
 
@@ -182,4 +191,4 @@ The assignments are Colab-exported Python files with notebook-only installation 
 | [Assignment 5](./Assigments/assignment_5.py), Q1–Q10 | Gradient checks, neural-network training, and optional PCA |
 | [Lecture notes](./documents/COE379L_lecture_notes%20%281%29.pdf), Chapters 1, 4, 6–10, 12–13, Appendix C | Model/objective/optimizer framing, statistical evaluation, optional extensions, and local reproducibility |
 
-**First milestone:** finish Steps 1–7 to obtain a defensible local baseline comparison. Then complete the math explanation, selection, robustness, final evaluation, saved inference, and documentation in Steps 8–13.
+**Core completion:** Steps 1–13 now provide the baseline/math comparison, bounded selection, development robustness, one-time final evaluation, local inference, interpretation, and reproducibility checkpoint. The four optional extensions remain explicitly deferred.

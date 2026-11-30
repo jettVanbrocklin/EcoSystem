@@ -1,0 +1,214 @@
+{
+  "status": "post-fit descriptive interpretation; no model changes",
+  "seed": 42,
+  "permutation_repeats": 10,
+  "permutation_scope": "400 original validation rows; selected development model fitted on disjoint 1600 rows",
+  "impurity_scope": "frozen final tree fitted on 2000 rows; no evaluation data loaded",
+  "test_table_loaded": false,
+  "dataset_revision": "d7b9f23bce2f5cf02c3be85c38506cf386d9d0b2",
+  "development_artifact_sha256": "7de932eeab789e3f43e7695a18f8c4b041e014aaf2d93f33b70017d0e4539673",
+  "final_artifact_sha256": "ca4729468ba4135a578262a1576718fdb459c7a7764ad793e754841f639f6d0e",
+  "membership_sha256": "27ae396b2ad841cf89ee153e6b61609064efc5acd7f8916114505cb9fa88490e",
+  "importance": [
+    {
+      "feature": "air_humidity_pct",
+      "final_tree_impurity_importance": 0.011276829626228576,
+      "development_permutation_macro_f1_drop_mean": 0.0032423834059690628,
+      "development_permutation_drop_sample_sd": 0.0020235200359117675
+    },
+    {
+      "feature": "soil_humidity_pct",
+      "final_tree_impurity_importance": 0.23946920579072112,
+      "development_permutation_macro_f1_drop_mean": 0.08879538068657486,
+      "development_permutation_drop_sample_sd": 0.010006240227133869
+    },
+    {
+      "feature": "ethylene_ppm",
+      "final_tree_impurity_importance": 0.14117230013026869,
+      "development_permutation_macro_f1_drop_mean": 0.1072260030880939,
+      "development_permutation_drop_sample_sd": 0.013420969215941906
+    },
+    {
+      "feature": "co2_ppm",
+      "final_tree_impurity_importance": 0.004100665318628573,
+      "development_permutation_macro_f1_drop_mean": 0.0,
+      "development_permutation_drop_sample_sd": 0.0
+    },
+    {
+      "feature": "o2_ppm",
+      "final_tree_impurity_importance": 0.0912021079869754,
+      "development_permutation_macro_f1_drop_mean": 0.09574037725754402,
+      "development_permutation_drop_sample_sd": 0.014123495343201224
+    },
+    {
+      "feature": "ldr_on_plant",
+      "final_tree_impurity_importance": 0.005073065734259245,
+      "development_permutation_macro_f1_drop_mean": 0.0,
+      "development_permutation_drop_sample_sd": 0.0
+    },
+    {
+      "feature": "leaf_color_index",
+      "final_tree_impurity_importance": 0.2422302379595515,
+      "development_permutation_macro_f1_drop_mean": 0.0838669557950985,
+      "development_permutation_drop_sample_sd": 0.030977049152748008
+    },
+    {
+      "feature": "temperature_c",
+      "final_tree_impurity_importance": 0.16574928717611778,
+      "development_permutation_macro_f1_drop_mean": 0.06685862303649773,
+      "development_permutation_drop_sample_sd": 0.021054405179932047
+    },
+    {
+      "feature": "plant_type",
+      "final_tree_impurity_importance": 0.09662164852486133,
+      "development_permutation_macro_f1_drop_mean": 0.02240885439203407,
+      "development_permutation_drop_sample_sd": 0.007094265212940932
+    },
+    {
+      "feature": "habitat",
+      "final_tree_impurity_importance": 0.003104651752387886,
+      "development_permutation_macro_f1_drop_mean": 0.0019025943845184857,
+      "development_permutation_drop_sample_sd": 0.002704815448252786
+    },
+    {
+      "feature": "season",
+      "final_tree_impurity_importance": 0.0,
+      "development_permutation_macro_f1_drop_mean": 0.0,
+      "development_permutation_drop_sample_sd": 0.0
+    }
+  ],
+  "permutation_drops_by_repeat": [
+    [
+      0.0019040402147375568,
+      0.0038130667411150343,
+      0.0019040402147375568,
+      0.00572717990617011,
+      0.0,
+      0.0038130667411150343,
+      0.00572717990617011,
+      0.0019040402147375568,
+      0.0019040402147375568,
+      0.00572717990617011
+    ],
+    [
+      0.0876468614000444,
+      0.1037461740797817,
+      0.0897370148008223,
+      0.09714671641044503,
+      0.094747542387145,
+      0.0926653884197376,
+      0.08920274584948995,
+      0.08427551652476817,
+      0.0666539011056041,
+      0.08213194588791028
+    ],
+    [
+      0.09013295294380008,
+      0.10382476782975869,
+      0.11924820471930797,
+      0.10337621542289044,
+      0.0865995492370123,
+      0.0975613110211323,
+      0.11373109176891694,
+      0.10981639991721959,
+      0.1277537937140284,
+      0.12021574430687221
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.09086913499708327,
+      0.08966478729619431,
+      0.09729510288087084,
+      0.09652074981300052,
+      0.08150514375409912,
+      0.0955485926089854,
+      0.06957112546859612,
+      0.10718311231872757,
+      0.11476047303863124,
+      0.11448555039925179
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.10712465445288677,
+      0.041495825579559886,
+      0.1293254750094902,
+      0.08558722491978821,
+      0.061637000406424725,
+      0.0862323743680925,
+      0.08268166989520731,
+      0.06815309657407376,
+      0.12971673176661203,
+      0.046715504978849576
+    ],
+    [
+      0.029912592346035716,
+      0.05975104968418521,
+      0.07077616269648368,
+      0.05434771225863855,
+      0.07770353738460722,
+      0.059593260004898396,
+      0.105669458083126,
+      0.06787644309216978,
+      0.05301448873822834,
+      0.08994152607660444
+    ],
+    [
+      0.021230985969652783,
+      0.03284337357536182,
+      0.019074258851846104,
+      0.03466580361603566,
+      0.015346242350982031,
+      0.015536312982399214,
+      0.023274319134188093,
+      0.023345118541930443,
+      0.025057309540317707,
+      0.013714819357626862
+    ],
+    [
+      -0.0019330642556539823,
+      0.0,
+      0.00572717990617011,
+      0.0,
+      -2.5525408469007083e-05,
+      0.00572717990617011,
+      0.0,
+      0.0038130667411150343,
+      0.0038130667411150343,
+      0.0019040402147375568
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+# These files participate in byte-level provenance. Preserve their recorded
+# bytes across checkout/commit instead of applying platform newline conversion.
+reports/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+src/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+notebooks/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+examples/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+models/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

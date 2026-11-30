@@ -1,0 +1,2098 @@
+{
+  "status": "frozen final evaluation complete; no test-based retuning",
+  "observed_at_utc": "2026-11-30T00:42:43.881436+00:00",
+  "report_generated_at_utc": "2026-11-30T00:45:02.940227+00:00",
+  "manifest": "reports/final_model_manifest.json",
+  "manifest_sha256": "7fe5a9b4aa3012bc299afd7d35b3206405ddd645321128371363b487f3184243",
+  "checkpoint_sha256": "5d99b1610c48c6947ad55b99e87af60a2451e8c7458fab123c9c8dc0c6ec7c5f",
+  "predictions": "reports/final_test_predictions.csv",
+  "predictions_sha256": "36678c8089ca7d330e3aab32587da5d7be3915c556c7245dea8a8afa3264678a",
+  "protocol_sha256": "782ff906e75ad5b836c54c00e4aae68f65bae2200abff1dad852428e08484b25",
+  "test_rows": 500,
+  "test_table_loads_in_final_stage": 1,
+  "reporting_uses_saved_evidence_only": true,
+  "class_order": [
+    "healthy",
+    "moderate_stress",
+    "high_stress"
+  ],
+  "selected_candidate": "tree_d6_leaf5_none",
+  "protocol": {
+    "step": 11,
+    "declared_before_test_evaluation": true,
+    "selected_model": "exact Step 9 selected parameters and Step 10 retain decision; full 11-feature pipeline",
+    "training": "refit all four complete fresh pipelines on all 2000 provided training records; freeze artifacts and manifest before loading test",
+    "model_order": [
+      "selected",
+      "majority",
+      "prior_probability",
+      "logistic_reference"
+    ],
+    "baselines": {
+      "majority": {
+        "strategy": "most_frequent",
+        "random_state": 42
+      },
+      "prior_probability": {
+        "strategy": "prior",
+        "random_state": 42
+      },
+      "logistic_reference": {
+        "C": 1.0,
+        "solver": "lbfgs",
+        "l1_ratio": 0.0,
+        "tol": 0.0001,
+        "max_iter": 1000,
+        "class_weight": null,
+        "random_state": 42
+      }
+    },
+    "primary_metric": "macro_f1",
+    "decision_rule": "ordinary estimator argmax; no threshold, calibration, weighting, or model changes from test observations",
+    "probability_class_order": [
+      "healthy",
+      "moderate_stress",
+      "high_stress"
+    ],
+    "calibration": {
+      "bins": 10,
+      "edges": "equal-width on [0,1]; left-closed/right-open except final closed bin",
+      "plot_models": [
+        "selected",
+        "logistic_reference"
+      ],
+      "interval": "95% Wilson interval for observed one-vs-rest frequency; descriptive only",
+      "small_bin_below": 20
+    },
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 42,
+      "method": "ordinary row bootstrap of the fixed 500 test predictions; identical sampled row indices across models",
+      "interval": "95% percentile [2.5,97.5]",
+      "metrics": [
+        "accuracy",
+        "macro_f1"
+      ],
+      "interpretation": "conditional on this fitted model and synthetic sample; excludes training/model-selection uncertainty"
+    },
+    "distribution_diagnostics": "after freeze/test prediction: class balance; numeric missingness/range/mean/sample SD and mean shift divided by training SD; category counts/proportions/unseen categories and total variation; descriptive only, no tuning",
+    "one_time_boundary": "save a start marker before first test-table load and a hash-bound observation checkpoint immediately after predictions; later runs reuse saved predictions and distribution summaries without test loading, fitting, or inference",
+    "partial_failure": "if a start marker exists without a complete prediction checkpoint, stop for explicit investigation rather than silently reopening test",
+    "next_step": "Step 12 offline inference, followed by Step 13 explanation/reproducibility; no further model selection on this test"
+  },
+  "dataset_revision": "d7b9f23bce2f5cf02c3be85c38506cf386d9d0b2",
+  "source_sha256": {
+    "train.csv": "15bd6bc0fccf0a9db831b263e2a884dfb62227dad22ba54d3cd16ccaf31c2964",
+    "test.csv": "07cf4d6a665aeed2796fe71524593b8074c0248d21b1d9bc41240b94c531f57d"
+  },
+  "package_versions_at_fit": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "models": {
+    "selected": {
+      "metrics": {
+        "accuracy": 0.618,
+        "macro_f1": 0.5853006200582135,
+        "balanced_accuracy": 0.5844929071618492,
+        "log_loss": 1.7667539251291322,
+        "log_loss_clip_epsilon": 2.220446049250313e-16,
+        "zero_probability_true_labels": 14,
+        "per_class": {
+          "healthy": {
+            "precision": 0.48148148148148145,
+            "recall": 0.49056603773584906,
+            "f1": 0.48598130841121495,
+            "support": 53
+          },
+          "moderate_stress": {
+            "precision": 0.5931558935361216,
+            "recall": 0.6610169491525424,
+            "f1": 0.625250501002004,
+            "support": 236
+          },
+          "high_stress": {
+            "precision": 0.6939890710382514,
+            "recall": 0.6018957345971564,
+            "f1": 0.6446700507614214,
+            "support": 211
+          }
+        },
+        "confusion_matrix": [
+          [
+            26,
+            25,
+            2
+          ],
+          [
+            26,
+            156,
+            54
+          ],
+          [
+            2,
+            82,
+            127
+          ]
+        ],
+        "class_order": [
+          "healthy",
+          "moderate_stress",
+          "high_stress"
+        ]
+      },
+      "reliability": {
+        "healthy": {
+          "support": 53,
+          "brier_score_one_vs_rest": 0.07477074498102286,
+          "binned_ece": 0.03255773680179204,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 304,
+              "small_bin": false,
+              "mean_probability": 0.005761832627034194,
+              "observed_frequency": 0.029605263157894735,
+              "wilson_lower": 0.015652116902337424,
+              "wilson_upper": 0.05529823171011487
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 107,
+              "small_bin": false,
+              "mean_probability": 0.10688229131118783,
+              "observed_frequency": 0.07476635514018691,
+              "wilson_lower": 0.038370103103435346,
+              "wilson_upper": 0.14063745446391163
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 1,
+              "small_bin": true,
+              "mean_probability": 0.2,
+              "observed_frequency": 0.0,
+              "wilson_lower": 0.0,
+              "wilson_upper": 0.7934506856227626
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 34,
+              "small_bin": false,
+              "mean_probability": 0.30769230769230776,
+              "observed_frequency": 0.29411764705882354,
+              "wilson_lower": 0.1683463067042242,
+              "wilson_upper": 0.4616890979471443
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 54,
+              "small_bin": false,
+              "mean_probability": 0.5728244794014602,
+              "observed_frequency": 0.48148148148148145,
+              "wilson_lower": 0.3539397274661188,
+              "wilson_upper": 0.6114829980187293
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            }
+          ]
+        },
+        "moderate_stress": {
+          "support": 236,
+          "brier_score_one_vs_rest": 0.2386694969294968,
+          "binned_ece": 0.11308269617681865,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 80,
+              "small_bin": false,
+              "mean_probability": 0.017058968052511815,
+              "observed_frequency": 0.225,
+              "wilson_lower": 0.14733207340846635,
+              "wilson_upper": 0.3278678978360735
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 43,
+              "small_bin": false,
+              "mean_probability": 0.13402426693629932,
+              "observed_frequency": 0.23255813953488372,
+              "wilson_lower": 0.1315367847938448,
+              "wilson_upper": 0.37744520297809003
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 8,
+              "small_bin": true,
+              "mean_probability": 0.225,
+              "observed_frequency": 0.375,
+              "wilson_lower": 0.13684428582359742,
+              "wilson_upper": 0.6942576053973727
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 84,
+              "small_bin": false,
+              "mean_probability": 0.37396724556447164,
+              "observed_frequency": 0.4523809523809524,
+              "wilson_lower": 0.3503572014157933,
+              "wilson_upper": 0.5585696298617934
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 16,
+              "small_bin": true,
+              "mean_probability": 0.43774350649350646,
+              "observed_frequency": 0.5625,
+              "wilson_lower": 0.331785563988119,
+              "wilson_upper": 0.7690134759450765
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 81,
+              "small_bin": false,
+              "mean_probability": 0.5577285774214411,
+              "observed_frequency": 0.5061728395061729,
+              "wilson_lower": 0.3995078470731793,
+              "wilson_upper": 0.6122788432301242
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 58,
+              "small_bin": false,
+              "mean_probability": 0.6276444547996272,
+              "observed_frequency": 0.5,
+              "wilson_lower": 0.3753827301422442,
+              "wilson_upper": 0.6246172698577558
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 108,
+              "small_bin": false,
+              "mean_probability": 0.7594069583496171,
+              "observed_frequency": 0.6666666666666666,
+              "wilson_lower": 0.5733891673119,
+              "wilson_upper": 0.7484950461059141
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 4,
+              "small_bin": true,
+              "mean_probability": 0.8,
+              "observed_frequency": 0.75,
+              "wilson_lower": 0.30064184258240184,
+              "wilson_upper": 0.9544127391902995
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 18,
+              "small_bin": true,
+              "mean_probability": 0.9494949494949496,
+              "observed_frequency": 0.7222222222222222,
+              "wilson_lower": 0.4912734343970254,
+              "wilson_upper": 0.8750024662044601
+            }
+          ]
+        },
+        "high_stress": {
+          "support": 211,
+          "brier_score_one_vs_rest": 0.20052806490532185,
+          "binned_ece": 0.10137352493569904,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 69,
+              "small_bin": false,
+              "mean_probability": 0.03685913531887405,
+              "observed_frequency": 0.08695652173913043,
+              "wilson_lower": 0.040463621201533975,
+              "wilson_upper": 0.1770149833894218
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 144,
+              "small_bin": false,
+              "mean_probability": 0.12613402703889479,
+              "observed_frequency": 0.24305555555555555,
+              "wilson_lower": 0.18026945936748356,
+              "wilson_upper": 0.3191943541643548
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 6,
+              "small_bin": true,
+              "mean_probability": 0.24924242424242424,
+              "observed_frequency": 0.3333333333333333,
+              "wilson_lower": 0.09677141110578041,
+              "wilson_upper": 0.700006684861608
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 58,
+              "small_bin": false,
+              "mean_probability": 0.36117194780987877,
+              "observed_frequency": 0.41379310344827586,
+              "wilson_lower": 0.29628026374083305,
+              "wilson_upper": 0.5420159182914434
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 40,
+              "small_bin": false,
+              "mean_probability": 0.454616724738676,
+              "observed_frequency": 0.425,
+              "wilson_lower": 0.28509392559950375,
+              "wilson_upper": 0.5780493145800892
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 19,
+              "small_bin": true,
+              "mean_probability": 0.5411483253588516,
+              "observed_frequency": 0.5263157894736842,
+              "wilson_lower": 0.3170780924511316,
+              "wilson_upper": 0.7267019483882042
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 37,
+              "small_bin": false,
+              "mean_probability": 0.6296768639993725,
+              "observed_frequency": 0.5135135135135135,
+              "wilson_lower": 0.358948966656188,
+              "wilson_upper": 0.6655359569698336
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 47,
+              "small_bin": false,
+              "mean_probability": 0.8603607770582794,
+              "observed_frequency": 0.7659574468085106,
+              "wilson_lower": 0.6277574244984441,
+              "wilson_upper": 0.8639672541377281
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 80,
+              "small_bin": false,
+              "mean_probability": 0.9829410319474882,
+              "observed_frequency": 0.775,
+              "wilson_lower": 0.6721321021639265,
+              "wilson_upper": 0.8526679265915337
+            }
+          ]
+        }
+      },
+      "bootstrap_95_percentile": {
+        "accuracy": {
+          "lower": 0.576,
+          "upper": 0.66
+        },
+        "macro_f1": {
+          "lower": 0.5333258482934424,
+          "upper": 0.6342367071468833
+        }
+      }
+    },
+    "majority": {
+      "metrics": {
+        "accuracy": 0.472,
+        "macro_f1": 0.21376811594202896,
+        "balanced_accuracy": 0.3333333333333333,
+        "log_loss": 19.031048989453854,
+        "log_loss_clip_epsilon": 2.220446049250313e-16,
+        "zero_probability_true_labels": 264,
+        "per_class": {
+          "healthy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 53
+          },
+          "moderate_stress": {
+            "precision": 0.472,
+            "recall": 1.0,
+            "f1": 0.6413043478260869,
+            "support": 236
+          },
+          "high_stress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 211
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            53,
+            0
+          ],
+          [
+            0,
+            236,
+            0
+          ],
+          [
+            0,
+            211,
+            0
+          ]
+        ],
+        "class_order": [
+          "healthy",
+          "moderate_stress",
+          "high_stress"
+        ]
+      },
+      "reliability": {
+        "healthy": {
+          "support": 53,
+          "brier_score_one_vs_rest": 0.106,
+          "binned_ece": 0.106,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 500,
+              "small_bin": false,
+              "mean_probability": 0.0,
+              "observed_frequency": 0.106,
+              "wilson_lower": 0.08195705027297034,
+              "wilson_upper": 0.13605093001073285
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            }
+          ]
+        },
+        "moderate_stress": {
+          "support": 236,
+          "brier_score_one_vs_rest": 0.528,
+          "binned_ece": 0.528,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 500,
+              "small_bin": false,
+              "mean_probability": 1.0,
+              "observed_frequency": 0.472,
+              "wilson_lower": 0.42862273473006285,
+              "wilson_upper": 0.5158042283357841
+            }
+          ]
+        },
+        "high_stress": {
+          "support": 211,
+          "brier_score_one_vs_rest": 0.422,
+          "binned_ece": 0.422,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 500,
+              "small_bin": false,
+              "mean_probability": 0.0,
+              "observed_frequency": 0.422,
+              "wilson_lower": 0.37946637498097113,
+              "wilson_upper": 0.4657230221310311
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            }
+          ]
+        }
+      },
+      "bootstrap_95_percentile": {
+        "accuracy": {
+          "lower": 0.428,
+          "upper": 0.516
+        },
+        "macro_f1": {
+          "lower": 0.19981325863678803,
+          "upper": 0.22691292875989447
+        }
+      }
+    },
+    "prior_probability": {
+      "metrics": {
+        "accuracy": 0.472,
+        "macro_f1": 0.21376811594202896,
+        "balanced_accuracy": 0.3333333333333333,
+        "log_loss": 0.9573056355187002,
+        "log_loss_clip_epsilon": 2.220446049250313e-16,
+        "zero_probability_true_labels": 0,
+        "per_class": {
+          "healthy": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 53
+          },
+          "moderate_stress": {
+            "precision": 0.472,
+            "recall": 1.0,
+            "f1": 0.6413043478260869,
+            "support": 236
+          },
+          "high_stress": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 211
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            53,
+            0
+          ],
+          [
+            0,
+            236,
+            0
+          ],
+          [
+            0,
+            211,
+            0
+          ]
+        ],
+        "class_order": [
+          "healthy",
+          "moderate_stress",
+          "high_stress"
+        ]
+      },
+      "reliability": {
+        "healthy": {
+          "support": 53,
+          "brier_score_one_vs_rest": 0.09495999999999999,
+          "binned_ece": 0.014000000000000026,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 500,
+              "small_bin": false,
+              "mean_probability": 0.12000000000000002,
+              "observed_frequency": 0.106,
+              "wilson_lower": 0.08195705027297034,
+              "wilson_upper": 0.13605093001073285
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            }
+          ]
+        },
+        "moderate_stress": {
+          "support": 236,
+          "brier_score_one_vs_rest": 0.24927225,
+          "binned_ece": 0.00749999999999984,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 500,
+              "small_bin": false,
+              "mean_probability": 0.46450000000000014,
+              "observed_frequency": 0.472,
+              "wilson_lower": 0.42862273473006285,
+              "wilson_upper": 0.5158042283357841
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            }
+          ]
+        },
+        "high_stress": {
+          "support": 211,
+          "brier_score_one_vs_rest": 0.24395825000000007,
+          "binned_ece": 0.006500000000000172,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 500,
+              "small_bin": false,
+              "mean_probability": 0.4154999999999998,
+              "observed_frequency": 0.422,
+              "wilson_lower": 0.37946637498097113,
+              "wilson_upper": 0.4657230221310311
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            }
+          ]
+        }
+      },
+      "bootstrap_95_percentile": {
+        "accuracy": {
+          "lower": 0.428,
+          "upper": 0.516
+        },
+        "macro_f1": {
+          "lower": 0.19981325863678803,
+          "upper": 0.22691292875989447
+        }
+      }
+    },
+    "logistic_reference": {
+      "metrics": {
+        "accuracy": 0.56,
+        "macro_f1": 0.46339976650239184,
+        "balanced_accuracy": 0.4559159862806288,
+        "log_loss": 0.8223023860893065,
+        "log_loss_clip_epsilon": 2.220446049250313e-16,
+        "zero_probability_true_labels": 0,
+        "per_class": {
+          "healthy": {
+            "precision": 0.3333333333333333,
+            "recall": 0.1509433962264151,
+            "f1": 0.2077922077922078,
+            "support": 53
+          },
+          "moderate_stress": {
+            "precision": 0.5373134328358209,
+            "recall": 0.6101694915254238,
+            "f1": 0.5714285714285714,
+            "support": 236
+          },
+          "high_stress": {
+            "precision": 0.6153846153846154,
+            "recall": 0.6066350710900474,
+            "f1": 0.6109785202863962,
+            "support": 211
+          }
+        },
+        "confusion_matrix": [
+          [
+            8,
+            43,
+            2
+          ],
+          [
+            14,
+            144,
+            78
+          ],
+          [
+            2,
+            81,
+            128
+          ]
+        ],
+        "class_order": [
+          "healthy",
+          "moderate_stress",
+          "high_stress"
+        ]
+      },
+      "reliability": {
+        "healthy": {
+          "support": 53,
+          "brier_score_one_vs_rest": 0.08457194016338036,
+          "binned_ece": 0.0441184891783403,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 326,
+              "small_bin": false,
+              "mean_probability": 0.030094570871873574,
+              "observed_frequency": 0.018404907975460124,
+              "wilson_lower": 0.00846175314313342,
+              "wilson_upper": 0.039565741269889224
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 75,
+              "small_bin": false,
+              "mean_probability": 0.14500955104708957,
+              "observed_frequency": 0.21333333333333335,
+              "wilson_lower": 0.1358020117971739,
+              "wilson_upper": 0.31879965789296816
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 37,
+              "small_bin": false,
+              "mean_probability": 0.2453754414587045,
+              "observed_frequency": 0.32432432432432434,
+              "wilson_lower": 0.19633266528144183,
+              "wilson_upper": 0.48536332758027806
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 27,
+              "small_bin": false,
+              "mean_probability": 0.339044563211866,
+              "observed_frequency": 0.2222222222222222,
+              "wilson_lower": 0.10607239452360037,
+              "wilson_upper": 0.4075692886663257
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 17,
+              "small_bin": true,
+              "mean_probability": 0.4429293301773213,
+              "observed_frequency": 0.47058823529411764,
+              "wilson_lower": 0.26165106442409436,
+              "wilson_upper": 0.6903676493999558
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 8,
+              "small_bin": true,
+              "mean_probability": 0.5586465854812669,
+              "observed_frequency": 0.125,
+              "wilson_lower": 0.02241749145005667,
+              "wilson_upper": 0.4708881822128535
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 4,
+              "small_bin": true,
+              "mean_probability": 0.6372792053111496,
+              "observed_frequency": 0.5,
+              "wilson_lower": 0.15003898915214947,
+              "wilson_upper": 0.8499610108478506
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 5,
+              "small_bin": true,
+              "mean_probability": 0.7481083003261952,
+              "observed_frequency": 0.4,
+              "wilson_lower": 0.11762077423264783,
+              "wilson_upper": 0.769275718723987
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 1,
+              "small_bin": true,
+              "mean_probability": 0.8197865470115162,
+              "observed_frequency": 0.0,
+              "wilson_lower": 0.0,
+              "wilson_upper": 0.7934506856227626
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            }
+          ]
+        },
+        "moderate_stress": {
+          "support": 236,
+          "brier_score_one_vs_rest": 0.24510025062422428,
+          "binned_ece": 0.0994456516981879,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 2,
+              "small_bin": true,
+              "mean_probability": 0.09060610727957753,
+              "observed_frequency": 0.0,
+              "wilson_lower": 0.0,
+              "wilson_upper": 0.6576197724933469
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 41,
+              "small_bin": false,
+              "mean_probability": 0.16079266377281262,
+              "observed_frequency": 0.12195121951219512,
+              "wilson_lower": 0.053233364685777176,
+              "wilson_upper": 0.25544211520976884
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 46,
+              "small_bin": false,
+              "mean_probability": 0.25491997600047034,
+              "observed_frequency": 0.32608695652173914,
+              "wilson_lower": 0.2086594330925565,
+              "wilson_upper": 0.4703226758067758
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 86,
+              "small_bin": false,
+              "mean_probability": 0.35065763012867485,
+              "observed_frequency": 0.5232558139534884,
+              "wilson_lower": 0.41897826794012305,
+              "wilson_upper": 0.6255446066047263
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 90,
+              "small_bin": false,
+              "mean_probability": 0.45522582427356223,
+              "observed_frequency": 0.5333333333333333,
+              "wilson_lower": 0.4310218745393534,
+              "wilson_upper": 0.6329157504230247
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 115,
+              "small_bin": false,
+              "mean_probability": 0.5493767712157376,
+              "observed_frequency": 0.5652173913043478,
+              "wilson_lower": 0.47395763733247154,
+              "wilson_upper": 0.6522609411741397
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 98,
+              "small_bin": false,
+              "mean_probability": 0.644743106729357,
+              "observed_frequency": 0.5,
+              "wilson_lower": 0.40289182562513004,
+              "wilson_upper": 0.59710817437487
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 22,
+              "small_bin": false,
+              "mean_probability": 0.7179917237222999,
+              "observed_frequency": 0.4090909090909091,
+              "wilson_lower": 0.2325581619647187,
+              "wilson_upper": 0.6126518152368488
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 0,
+              "small_bin": true,
+              "mean_probability": null,
+              "observed_frequency": null,
+              "wilson_lower": null,
+              "wilson_upper": null
+            }
+          ]
+        },
+        "high_stress": {
+          "support": 211,
+          "brier_score_one_vs_rest": 0.19864747138355862,
+          "binned_ece": 0.06649557158638715,
+          "bins": [
+            {
+              "bin": 0,
+              "lower_edge": 0.0,
+              "upper_edge": 0.1,
+              "count": 53,
+              "small_bin": false,
+              "mean_probability": 0.06056734340511892,
+              "observed_frequency": 0.05660377358490566,
+              "wilson_lower": 0.019436661484935766,
+              "wilson_upper": 0.15370208310180888
+            },
+            {
+              "bin": 1,
+              "lower_edge": 0.1,
+              "upper_edge": 0.2,
+              "count": 66,
+              "small_bin": false,
+              "mean_probability": 0.14843690795518008,
+              "observed_frequency": 0.19696969696969696,
+              "wilson_lower": 0.11888639703610927,
+              "wilson_upper": 0.3083878799417945
+            },
+            {
+              "bin": 2,
+              "lower_edge": 0.2,
+              "upper_edge": 0.30000000000000004,
+              "count": 60,
+              "small_bin": false,
+              "mean_probability": 0.24994432317672713,
+              "observed_frequency": 0.35,
+              "wilson_lower": 0.24167774406017556,
+              "wilson_upper": 0.47637381158245135
+            },
+            {
+              "bin": 3,
+              "lower_edge": 0.30000000000000004,
+              "upper_edge": 0.4,
+              "count": 71,
+              "small_bin": false,
+              "mean_probability": 0.3491917709074602,
+              "observed_frequency": 0.36619718309859156,
+              "wilson_lower": 0.26370221333974514,
+              "wilson_upper": 0.48242780203688757
+            },
+            {
+              "bin": 4,
+              "lower_edge": 0.4,
+              "upper_edge": 0.5,
+              "count": 54,
+              "small_bin": false,
+              "mean_probability": 0.4545681542584368,
+              "observed_frequency": 0.5,
+              "wilson_lower": 0.3711458304022563,
+              "wilson_upper": 0.6288541695977437
+            },
+            {
+              "bin": 5,
+              "lower_edge": 0.5,
+              "upper_edge": 0.6000000000000001,
+              "count": 56,
+              "small_bin": false,
+              "mean_probability": 0.550759258437979,
+              "observed_frequency": 0.48214285714285715,
+              "wilson_lower": 0.3566821941245828,
+              "wilson_upper": 0.6098961607582303
+            },
+            {
+              "bin": 6,
+              "lower_edge": 0.6000000000000001,
+              "upper_edge": 0.7000000000000001,
+              "count": 65,
+              "small_bin": false,
+              "mean_probability": 0.6486820887296963,
+              "observed_frequency": 0.46153846153846156,
+              "wilson_lower": 0.34590334122804217,
+              "wilson_upper": 0.5814660073352547
+            },
+            {
+              "bin": 7,
+              "lower_edge": 0.7000000000000001,
+              "upper_edge": 0.8,
+              "count": 34,
+              "small_bin": false,
+              "mean_probability": 0.7456811780875451,
+              "observed_frequency": 0.7647058823529411,
+              "wilson_lower": 0.6000386207746361,
+              "wilson_upper": 0.8756301446736042
+            },
+            {
+              "bin": 8,
+              "lower_edge": 0.8,
+              "upper_edge": 0.9,
+              "count": 39,
+              "small_bin": false,
+              "mean_probability": 0.8375706263058083,
+              "observed_frequency": 0.9230769230769231,
+              "wilson_lower": 0.7967892883204503,
+              "wilson_upper": 0.9734926046962203
+            },
+            {
+              "bin": 9,
+              "lower_edge": 0.9,
+              "upper_edge": 1.0,
+              "count": 2,
+              "small_bin": true,
+              "mean_probability": 0.9089658931504951,
+              "observed_frequency": 1.0,
+              "wilson_lower": 0.34238022750665303,
+              "wilson_upper": 1.0
+            }
+          ]
+        }
+      },
+      "bootstrap_95_percentile": {
+        "accuracy": {
+          "lower": 0.514,
+          "upper": 0.6
+        },
+        "macro_f1": {
+          "lower": 0.4107091851295088,
+          "upper": 0.5121116765974401
+        }
+      }
+    }
+  },
+  "distributions": {
+    "train_rows": 2000,
+    "test_rows": 500,
+    "class_balance": {
+      "train": {
+        "healthy": {
+          "count": 240,
+          "proportion": 0.12
+        },
+        "moderate_stress": {
+          "count": 929,
+          "proportion": 0.4645
+        },
+        "high_stress": {
+          "count": 831,
+          "proportion": 0.4155
+        }
+      },
+      "test": {
+        "healthy": {
+          "count": 53,
+          "proportion": 0.106
+        },
+        "moderate_stress": {
+          "count": 236,
+          "proportion": 0.472
+        },
+        "high_stress": {
+          "count": 211,
+          "proportion": 0.422
+        }
+      }
+    },
+    "numeric": {
+      "air_humidity_pct": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 59.6036,
+          "sample_sd": 19.903732723490943,
+          "min": 25.0,
+          "max": 93.9
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 59.21960000000001,
+          "sample_sd": 20.009377957660377,
+          "min": 25.2,
+          "max": 93.9
+        },
+        "mean_shift_in_train_sd": -0.01929286357160462
+      },
+      "soil_humidity_pct": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 48.94755,
+          "sample_sd": 23.526895915381754,
+          "min": 8.1,
+          "max": 90.0
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 48.7948,
+          "sample_sd": 23.547943099311603,
+          "min": 8.4,
+          "max": 89.6
+        },
+        "mean_shift_in_train_sd": -0.006492569208848771
+      },
+      "ethylene_ppm": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 1.2343159999999997,
+          "sample_sd": 0.710409347393763,
+          "min": 0.001,
+          "max": 2.497
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 1.2928100000000002,
+          "sample_sd": 0.7048945584817309,
+          "min": 0.002,
+          "max": 2.496
+        },
+        "mean_shift_in_train_sd": 0.08233844362351647
+      },
+      "co2_ppm": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 789.9086000000001,
+          "sample_sd": 266.9163977685501,
+          "min": 330.4,
+          "max": 1249.7
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 789.5894,
+          "sample_sd": 262.81803138842236,
+          "min": 330.0,
+          "max": 1249.0
+        },
+        "mean_shift_in_train_sd": -0.0011958800683235784
+      },
+      "o2_ppm": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 19.856690000000004,
+          "sample_sd": 0.9661836778530647,
+          "min": 18.2,
+          "max": 21.5
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 19.76208,
+          "sample_sd": 0.9413920073077133,
+          "min": 18.2,
+          "max": 21.48
+        },
+        "mean_shift_in_train_sd": -0.09792133956375018
+      },
+      "ldr_on_plant": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 518.8865,
+          "sample_sd": 290.5084942137754,
+          "min": 30.0,
+          "max": 1023.0
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 519.868,
+          "sample_sd": 281.69967694689313,
+          "min": 30.0,
+          "max": 1022.0
+        },
+        "mean_shift_in_train_sd": 0.003378558698107614
+      },
+      "leaf_color_index": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 59.883300000000006,
+          "sample_sd": 23.286385700436526,
+          "min": 20.1,
+          "max": 100.0
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 62.1594,
+          "sample_sd": 23.26768191469375,
+          "min": 20.2,
+          "max": 99.9
+        },
+        "mean_shift_in_train_sd": 0.09774380744528013
+      },
+      "temperature_c": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 22.82795,
+          "sample_sd": 8.640535470913365,
+          "min": 8.0,
+          "max": 38.0
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 22.398,
+          "sample_sd": 8.649072140859712,
+          "min": 8.1,
+          "max": 38.0
+        },
+        "mean_shift_in_train_sd": -0.04975964758750685
+      }
+    },
+    "categorical": {
+      "plant_type": {
+        "categories": [
+          {
+            "category": "aloe_vera",
+            "train_count": 261,
+            "test_count": 70,
+            "train_proportion": 0.1305,
+            "test_proportion": 0.14
+          },
+          {
+            "category": "basil",
+            "train_count": 236,
+            "test_count": 60,
+            "train_proportion": 0.118,
+            "test_proportion": 0.12
+          },
+          {
+            "category": "lettuce",
+            "train_count": 252,
+            "test_count": 70,
+            "train_proportion": 0.126,
+            "test_proportion": 0.14
+          },
+          {
+            "category": "mint",
+            "train_count": 248,
+            "test_count": 56,
+            "train_proportion": 0.124,
+            "test_proportion": 0.112
+          },
+          {
+            "category": "pothos",
+            "train_count": 270,
+            "test_count": 73,
+            "train_proportion": 0.135,
+            "test_proportion": 0.146
+          },
+          {
+            "category": "rose",
+            "train_count": 258,
+            "test_count": 57,
+            "train_proportion": 0.129,
+            "test_proportion": 0.114
+          },
+          {
+            "category": "snake_plant",
+            "train_count": 239,
+            "test_count": 51,
+            "train_proportion": 0.1195,
+            "test_proportion": 0.102
+          },
+          {
+            "category": "tomato",
+            "train_count": 236,
+            "test_count": 63,
+            "train_proportion": 0.118,
+            "test_proportion": 0.126
+          }
+        ],
+        "unseen_test_categories": [],
+        "total_variation": 0.044500000000000005
+      },
+      "habitat": {
+        "categories": [
+          {
+            "category": "arid_garden",
+            "train_count": 144,
+            "test_count": 41,
+            "train_proportion": 0.072,
+            "test_proportion": 0.082
+          },
+          {
+            "category": "garden",
+            "train_count": 376,
+            "test_count": 100,
+            "train_proportion": 0.188,
+            "test_proportion": 0.2
+          },
+          {
+            "category": "greenhouse",
+            "train_count": 551,
+            "test_count": 134,
+            "train_proportion": 0.2755,
+            "test_proportion": 0.268
+          },
+          {
+            "category": "hydroponic",
+            "train_count": 134,
+            "test_count": 32,
+            "train_proportion": 0.067,
+            "test_proportion": 0.064
+          },
+          {
+            "category": "indoor",
+            "train_count": 536,
+            "test_count": 138,
+            "train_proportion": 0.268,
+            "test_proportion": 0.276
+          },
+          {
+            "category": "shade_house",
+            "train_count": 259,
+            "test_count": 55,
+            "train_proportion": 0.1295,
+            "test_proportion": 0.11
+          }
+        ],
+        "unseen_test_categories": [],
+        "total_variation": 0.03000000000000002
+      },
+      "season": {
+        "categories": [
+          {
+            "category": "autumn",
+            "train_count": 382,
+            "test_count": 100,
+            "train_proportion": 0.191,
+            "test_proportion": 0.2
+          },
+          {
+            "category": "monsoon",
+            "train_count": 389,
+            "test_count": 113,
+            "train_proportion": 0.1945,
+            "test_proportion": 0.226
+          },
+          {
+            "category": "spring",
+            "train_count": 401,
+            "test_count": 98,
+            "train_proportion": 0.2005,
+            "test_proportion": 0.196
+          },
+          {
+            "category": "summer",
+            "train_count": 419,
+            "test_count": 93,
+            "train_proportion": 0.2095,
+            "test_proportion": 0.186
+          },
+          {
+            "category": "winter",
+            "train_count": 409,
+            "test_count": 96,
+            "train_proportion": 0.2045,
+            "test_proportion": 0.192
+          }
+        ],
+        "unseen_test_categories": [],
+        "total_variation": 0.040499999999999994
+      }
+    }
+  }
+}

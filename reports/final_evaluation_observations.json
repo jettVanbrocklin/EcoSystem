@@ -1,0 +1,350 @@
+{
+  "observed_at_utc": "2026-11-30T00:42:43.881436+00:00",
+  "test_table_loads_in_final_stage": 1,
+  "manifest_sha256": "7fe5a9b4aa3012bc299afd7d35b3206405ddd645321128371363b487f3184243",
+  "start_marker_sha256": "653a6b426c5e033536d9555ab79de7676015f694af1299168d77730416f5255d",
+  "predictions_sha256": "36678c8089ca7d330e3aab32587da5d7be3915c556c7245dea8a8afa3264678a",
+  "test_rows": 500,
+  "distributions": {
+    "train_rows": 2000,
+    "test_rows": 500,
+    "class_balance": {
+      "train": {
+        "healthy": {
+          "count": 240,
+          "proportion": 0.12
+        },
+        "moderate_stress": {
+          "count": 929,
+          "proportion": 0.4645
+        },
+        "high_stress": {
+          "count": 831,
+          "proportion": 0.4155
+        }
+      },
+      "test": {
+        "healthy": {
+          "count": 53,
+          "proportion": 0.106
+        },
+        "moderate_stress": {
+          "count": 236,
+          "proportion": 0.472
+        },
+        "high_stress": {
+          "count": 211,
+          "proportion": 0.422
+        }
+      }
+    },
+    "numeric": {
+      "air_humidity_pct": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 59.6036,
+          "sample_sd": 19.903732723490943,
+          "min": 25.0,
+          "max": 93.9
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 59.21960000000001,
+          "sample_sd": 20.009377957660377,
+          "min": 25.2,
+          "max": 93.9
+        },
+        "mean_shift_in_train_sd": -0.01929286357160462
+      },
+      "soil_humidity_pct": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 48.94755,
+          "sample_sd": 23.526895915381754,
+          "min": 8.1,
+          "max": 90.0
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 48.7948,
+          "sample_sd": 23.547943099311603,
+          "min": 8.4,
+          "max": 89.6
+        },
+        "mean_shift_in_train_sd": -0.006492569208848771
+      },
+      "ethylene_ppm": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 1.2343159999999997,
+          "sample_sd": 0.710409347393763,
+          "min": 0.001,
+          "max": 2.497
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 1.2928100000000002,
+          "sample_sd": 0.7048945584817309,
+          "min": 0.002,
+          "max": 2.496
+        },
+        "mean_shift_in_train_sd": 0.08233844362351647
+      },
+      "co2_ppm": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 789.9086000000001,
+          "sample_sd": 266.9163977685501,
+          "min": 330.4,
+          "max": 1249.7
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 789.5894,
+          "sample_sd": 262.81803138842236,
+          "min": 330.0,
+          "max": 1249.0
+        },
+        "mean_shift_in_train_sd": -0.0011958800683235784
+      },
+      "o2_ppm": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 19.856690000000004,
+          "sample_sd": 0.9661836778530647,
+          "min": 18.2,
+          "max": 21.5
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 19.76208,
+          "sample_sd": 0.9413920073077133,
+          "min": 18.2,
+          "max": 21.48
+        },
+        "mean_shift_in_train_sd": -0.09792133956375018
+      },
+      "ldr_on_plant": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 518.8865,
+          "sample_sd": 290.5084942137754,
+          "min": 30.0,
+          "max": 1023.0
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 519.868,
+          "sample_sd": 281.69967694689313,
+          "min": 30.0,
+          "max": 1022.0
+        },
+        "mean_shift_in_train_sd": 0.003378558698107614
+      },
+      "leaf_color_index": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 59.883300000000006,
+          "sample_sd": 23.286385700436526,
+          "min": 20.1,
+          "max": 100.0
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 62.1594,
+          "sample_sd": 23.26768191469375,
+          "min": 20.2,
+          "max": 99.9
+        },
+        "mean_shift_in_train_sd": 0.09774380744528013
+      },
+      "temperature_c": {
+        "train": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 22.82795,
+          "sample_sd": 8.640535470913365,
+          "min": 8.0,
+          "max": 38.0
+        },
+        "test": {
+          "missing": 0,
+          "missing_rate": 0.0,
+          "mean": 22.398,
+          "sample_sd": 8.649072140859712,
+          "min": 8.1,
+          "max": 38.0
+        },
+        "mean_shift_in_train_sd": -0.04975964758750685
+      }
+    },
+    "categorical": {
+      "plant_type": {
+        "categories": [
+          {
+            "category": "aloe_vera",
+            "train_count": 261,
+            "test_count": 70,
+            "train_proportion": 0.1305,
+            "test_proportion": 0.14
+          },
+          {
+            "category": "basil",
+            "train_count": 236,
+            "test_count": 60,
+            "train_proportion": 0.118,
+            "test_proportion": 0.12
+          },
+          {
+            "category": "lettuce",
+            "train_count": 252,
+            "test_count": 70,
+            "train_proportion": 0.126,
+            "test_proportion": 0.14
+          },
+          {
+            "category": "mint",
+            "train_count": 248,
+            "test_count": 56,
+            "train_proportion": 0.124,
+            "test_proportion": 0.112
+          },
+          {
+            "category": "pothos",
+            "train_count": 270,
+            "test_count": 73,
+            "train_proportion": 0.135,
+            "test_proportion": 0.146
+          },
+          {
+            "category": "rose",
+            "train_count": 258,
+            "test_count": 57,
+            "train_proportion": 0.129,
+            "test_proportion": 0.114
+          },
+          {
+            "category": "snake_plant",
+            "train_count": 239,
+            "test_count": 51,
+            "train_proportion": 0.1195,
+            "test_proportion": 0.102
+          },
+          {
+            "category": "tomato",
+            "train_count": 236,
+            "test_count": 63,
+            "train_proportion": 0.118,
+            "test_proportion": 0.126
+          }
+        ],
+        "unseen_test_categories": [],
+        "total_variation": 0.044500000000000005
+      },
+      "habitat": {
+        "categories": [
+          {
+            "category": "arid_garden",
+            "train_count": 144,
+            "test_count": 41,
+            "train_proportion": 0.072,
+            "test_proportion": 0.082
+          },
+          {
+            "category": "garden",
+            "train_count": 376,
+            "test_count": 100,
+            "train_proportion": 0.188,
+            "test_proportion": 0.2
+          },
+          {
+            "category": "greenhouse",
+            "train_count": 551,
+            "test_count": 134,
+            "train_proportion": 0.2755,
+            "test_proportion": 0.268
+          },
+          {
+            "category": "hydroponic",
+            "train_count": 134,
+            "test_count": 32,
+            "train_proportion": 0.067,
+            "test_proportion": 0.064
+          },
+          {
+            "category": "indoor",
+            "train_count": 536,
+            "test_count": 138,
+            "train_proportion": 0.268,
+            "test_proportion": 0.276
+          },
+          {
+            "category": "shade_house",
+            "train_count": 259,
+            "test_count": 55,
+            "train_proportion": 0.1295,
+            "test_proportion": 0.11
+          }
+        ],
+        "unseen_test_categories": [],
+        "total_variation": 0.03000000000000002
+      },
+      "season": {
+        "categories": [
+          {
+            "category": "autumn",
+            "train_count": 382,
+            "test_count": 100,
+            "train_proportion": 0.191,
+            "test_proportion": 0.2
+          },
+          {
+            "category": "monsoon",
+            "train_count": 389,
+            "test_count": 113,
+            "train_proportion": 0.1945,
+            "test_proportion": 0.226
+          },
+          {
+            "category": "spring",
+            "train_count": 401,
+            "test_count": 98,
+            "train_proportion": 0.2005,
+            "test_proportion": 0.196
+          },
+          {
+            "category": "summer",
+            "train_count": 419,
+            "test_count": 93,
+            "train_proportion": 0.2095,
+            "test_proportion": 0.186
+          },
+          {
+            "category": "winter",
+            "train_count": 409,
+            "test_count": 96,
+            "train_proportion": 0.2045,
+            "test_proportion": 0.192
+          }
+        ],
+        "unseen_test_categories": [],
+        "total_variation": 0.040499999999999994
+      }
+    }
+  },
+  "no_refitting_or_calibration_on_test": true
+}

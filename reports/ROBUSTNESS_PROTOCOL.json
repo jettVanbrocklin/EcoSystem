@@ -1,0 +1,21 @@
+{
+  "step": 10,
+  "declared_before_execution": true,
+  "split_seeds": [42, 43, 44],
+  "split_method": "stratified 80/20 splits of the original provided train table in source row order; sort partition row indices to reproduce saved seed-42 fit order",
+  "model": "exact Step 9 selected parameters, including fixed model seed 42; no hyperparameter search",
+  "feature_sets": ["full", "numeric_only"],
+  "fit_count": 6,
+  "preprocessing": "fresh complete training-fitted pipeline per seed/feature set; numeric-only drops the categorical transformer before fitting",
+  "subgroups": ["plant_type", "habitat"],
+  "subgroup_scope": "original seed-42 validation; both feature sets",
+  "small_group_below": 30,
+  "small_class_support_below": 10,
+  "subgroup_metric": "macro F1 always includes all three classes with zero_division=0; absent classes flagged",
+  "error_scope": "all six evaluations; per-record predictions and original full-model error examples saved locally",
+  "decision_rule": "ordinary argmax; no threshold, calibration, or weighting changes",
+  "reporting": "all seeds, paired differences, mean/sample SD/range; overlapping splits are not independent and these are not confidence intervals",
+  "decision": "assess whether evidence supports retaining Step 9 configuration; document limitations and any change before final test evaluation; do not choose a best seed",
+  "test_access": "no test-table loading or test summaries; existing snapshot hash verification only",
+  "protected": "raw files, saved split memberships, Step 9 protocol/results and selected model, and earlier candidate artifacts remain unchanged"
+}

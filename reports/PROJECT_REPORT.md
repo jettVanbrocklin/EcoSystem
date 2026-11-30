@@ -1,5 +1,76 @@
 # Plant-health classification project report
 
+Current status: core Steps 1–13 complete. Each numbered section retains the evidence available at that stage; the highest completed step supersedes earlier handoff statements. Optional optimizer, GDA/LDA, PCA, and neural-network extensions are explicitly deferred.
+
+## Interpretation and reproducibility — Step 13
+
+[The completed README](../README.md) replaces the planning template with the actual dataset/revision, predictor/label definitions, model/design, final results/uncertainty, inference, commands, notebook order, repository structure, and limitations. [The interpretation report](./INTERPRETATION.md) presents ten seed-42 raw-column permutation shuffles on original development validation using the disjointly fitted development model, alongside aggregated training-derived Gini importance from the frozen final tree. These different scopes are stated explicitly; no test rows or new model selection enter the analysis.
+
+The largest development macro-F1 permutation decreases are ethylene (0.1072), oxygen (0.0957), and soil humidity (0.0888). The final tree assigns its largest Gini fractions to leaf color (0.2422) and soil humidity (0.2395). Different rankings reflect different fitted trees, evaluation scopes, and importance definitions; neither is a causal effect. The report explains correlation/redundancy, coefficient instability in the logistic reference, continuous/cardinality bias in Gini importance, and why shuffle SD is not a confidence interval.
+
+The limitations cover deterministic synthetic labels, excluded score leakage, limited minority/subgroup support, uncertain simulated gas units and calibration, unobserved pests/disease/root/visual conditions, missing persistent plant/time IDs, poor probability quality, and the need for independent field labels and external prospective validation. Normalized probabilities and a working inference example do not establish real-plant risk calibration or diagnostic validity.
+
+[The reproduction command](../src/reproduce_project.py) executed all six notebooks in fresh kernels with network and test-table loading blocked. Development regeneration used one disposable local copy; final saved-evidence replay used a separate copy to preserve historical hash bindings. Every candidate's validation metrics and all robustness results reproduce exactly; CV aggregate checks use absolute tolerance 1e-12. A separate clean process refitted the selected tree on all 2,000 raw training rows and matched preprocessing, tree structure/thresholds/values, labels, and training probabilities exactly. It never predicted on the test table.
+
+[The reproducibility summary](./reproducibility.json) records each notebook's successful execution/audit, exact-match results, interpreter, and original protected hashes. Updated executed notebooks are saved, while original data, model artifacts, inference metadata, final observations, and reporting evidence remain unchanged. [The guide](./REPRODUCIBILITY.md) and [local setup](../LOCAL_SETUP.md) distinguish one-time downloads from offline commands and explain preservation of the frozen run. All 47 tests pass; dependency validation reports no broken requirements.
+
+Step 13 completes the core project and local Git checkpoint. Source, tests, protocols, reports, final predictions, examples, and executed notebooks are included intentionally; raw/processed data, fitted models, figures, temporary copies, caches, and environments remain ignored. Optional extensions are explicitly deferred. The final test remains reporting evidence rather than a future tuning resource.
+
+## Saved model and local inference — Step 12
+
+[The local inference entry point](../src/predict.py) uses [the frozen preprocessing/classifier pipeline](../models/final_selected_pipeline.joblib) and [adjacent metadata](../models/final_selected_pipeline.metadata.json) exported from the Step 11 manifest. Metadata records artifact/manifest hashes, package versions, dataset revision/source hashes, seed, exact settings, fit count, raw/transformed feature names, class/probability mapping, and preprocessing state. The loader verifies the artifact hash before deserialization and checks runtime/model/metadata agreement. The model is reused without refitting, and inference has no raw-data, saved-split, or final-test dependencies.
+
+CSV input requires all eleven documented predictors, with no target, score, or ID. Output is parsed row order, predicted class, and healthy/moderate/high probabilities. The existing feature allowlist drops extra labels/IDs. Missing values use training-fitted median/mode imputers, unseen categories use the frozen encoder's ignored-category behavior, and numeric scales are preserved. Clear errors cover missing/duplicate headers, empty or malformed CSVs, nonnumeric sensors, infinities, and attempts to overwrite an output file. [The inference report](./INFERENCE.md) documents the CLI, complete contract, and Python API.
+
+[The handcrafted example](../examples/plant_measurements.csv) produces [a saved prediction](./inference_example_predictions.csv): healthy, with probabilities 0.573991/0.385650/0.040359 in the documented order. This is an unlabeled input/output demonstration, not an observed diagnosis; the final evaluation's calibration and synthetic-data limitations still apply.
+
+[The reproducible verifier](../src/verify_inference.py) compares the frozen pipeline against the CLI in a fresh process using the recorded interpreter. Three cases cover valid inputs, missing numeric/categorical values, and unseen categories. Network connections, dataset loading, and fitting are blocked in the subprocess. Predicted classes and all probabilities agree exactly, fitted state is unchanged, and saved-model/Step 11 evidence hashes are preserved. [The verification summary](./inference_verification.json) stores the complete metadata and measured checks. All 46 tests pass. Next: Step 13 interpretation, final documentation, and reproducibility review.
+
+## Frozen final evaluation — Step 11
+
+[The final protocol](./FINAL_EVALUATION_PROTOCOL.json) was saved before opening test results. The selected full-feature, unweighted depth-6 Gini tree (minimum five rows per leaf, model seed 42) was refitted on all 2,000 training records alongside declared hard-majority, prior-probability, and original C=1 logistic references. [The manifest](./final_model_manifest.json) froze all four complete pipelines, fitted preprocessing state, feature/class mappings, parameters, versions, source/code/development hashes, artifact hashes, and reload verification before the final test table was loaded once. No test-driven changes followed.
+
+| Frozen model | Test macro F1 | Test accuracy | Balanced accuracy | Test log loss |
+| --- | ---: | ---: | ---: | ---: |
+| Selected tree | 0.5853 | 0.6180 | 0.5845 | 1.7668 |
+| Hard majority | 0.2138 | 0.4720 | 0.3333 | 19.0310 |
+| Prior probability | 0.2138 | 0.4720 | 0.3333 | 0.9573 |
+| C=1 logistic reference | 0.4634 | 0.5600 | 0.4559 | 0.8223 |
+
+The selected tree's 95% percentile bootstrap interval is **0.5333–0.6342 for macro F1** and **0.5760–0.6600 for accuracy**, using 2,000 ordinary row resamples with seed 42 and shared sampled indices across models. These intervals condition on the fixed fitted pipelines and synthetic test observations; they exclude fitting/selection uncertainty. Test macro F1 is below original validation macro F1 0.6369. This outcome is reported without retuning or selecting a replacement from test scores.
+
+Test supports are healthy 53 (10.6%), moderate stress 236 (47.2%), and high stress 211 (42.2%). Selected recalls are 0.4906, 0.6610, and 0.6019. The tree calls 82 high-stress records moderate and 54 moderate records high; two high and 26 moderate records are called healthy, while 27 healthy records are flagged stressed. These counts illustrate possible missed severity and false alarms, without defining an agronomic policy.
+
+Per-class reliability uses ten fixed equal-width bins with observed-frequency Wilson bars and count annotations. The tree gives zero true-label probability to 14 test records. Its high-stress bin with mean prediction about 0.983 has observed high-stress frequency 0.775 (n=80), showing overconfidence. Log loss is worse than both logistic and prior probabilities despite better macro F1; class prediction quality does not imply calibrated risk. Sparse bins, especially for healthy labels, make detailed reliability conclusions uncertain. No calibrator was fitted to test data.
+
+Post-freeze train/test reporting finds zero numeric missing values, absolute mean shifts below 0.10 training sample SD, and category total variations 0.0445 (plant type), 0.0300 (habitat), and 0.0405 (season), with no unseen test categories. Such descriptive similarities do not establish distribution equivalence or future representativeness and did not alter the model.
+
+[The final report](./FINAL_EVALUATION.md), [full results](./final_evaluation.json), [CSV comparison](./final_evaluation.csv), [fixed predictions](./final_test_predictions.csv), [start marker](./final_evaluation_started.json), and [observation checkpoint](./final_evaluation_observations.json) preserve the final stage. [The notebook](../notebooks/03_final_evaluation.ipynb) replays the saved evidence with network access, data loading, fitting, model loading, and inference blocked. Original evidence, final artifacts, upstream models/results, and saved memberships are unchanged. All 41 tests pass. The final artifact is [the training-fitted selected pipeline](../models/final_selected_pipeline.joblib).
+
+Step 11 is complete. Step 12 adds local inference; Step 13 completes interpretation and reproducibility. Test results are now reporting evidence, and any revised model requires a newly justified evaluation protocol. Lecture Section 6.8.1 governs this separation. Synthetic held-out performance does not establish real-plant diagnosis or biological causation.
+
+## Development robustness — Step 10
+
+[The predeclared protocol](./ROBUSTNESS_PROTOCOL.json) evaluates the fixed selected tree on split seeds 42, 43, and 44 with model seed 42, using fresh full/numeric-only pipelines for six fits. All splits use the provided training data only. Original seed-42 membership, fit order, model probabilities, and metrics reproduce exactly. Alternate splits overlap and reuse development labels, so their spread is descriptive rather than an independent generalization estimate; all seeds are reported.
+
+Full-model macro F1 ranges from **0.6182 to 0.6432**, with mean **0.6328** and sample SD **0.0130**. Numeric-only mean macro F1 is **0.6148**. Full-minus-numeric gains of **0.0118, 0.0194, and 0.0226** support retaining context for this configuration, while the surviving sensor-only skill shows context does not dominate these checks. This ablation is not a causal attribution.
+
+Original-validation plant-type/habitat metrics include group sizes and all class supports. Most plant types have fewer than ten healthy records; hydroponic habitat has only 22 observations (two healthy), making its favorable estimate unstable. The original full model downgrades 46/166 high-stress records to moderate and escalates 43/186 moderate records to high. Four high and 22 moderate records are called healthy, while 20/48 healthy records receive a stress alert. Error examples include confidence-1 mistakes, consistent with poor probability log loss across splits (1.6797–2.0644).
+
+[The reviewed decision](./ROBUSTNESS_DECISION.md) retains the full-feature, unweighted depth-6 tree with minimum five rows per leaf and ordinary argmax decisions. No tuning, seed selection, threshold, calibration, or weighting change follows these checks. [The report](./ROBUSTNESS.md) and [full summary](./robustness.json) preserve every evaluation, memberships, subgroup/error details, versions, and hashes. [The notebook](../notebooks/02d_robustness.ipynb) executes offline with a guard rejecting test-table loading. Source, saved memberships, selected artifact, and Step 9 outputs remain unchanged. All 35 tests pass.
+
+These checks support carrying the selected configuration into Step 11 all-training refit and the planned one-time final evaluation. Test results remain unopened. Synthetic/random-split results do not establish field validity. Lecture Example 8.4.2 motivates the class-error discussion; Assignment 2 Q5 explains why subgroup precision depends on base rates.
+
+## Declared model selection — Step 9
+
+[The protocol](./SELECTION_PROTOCOL.json) was saved before the search. It declares 22 candidates and 132 pipeline fits: hard/prior dummy references, logistic C in {0.01, 0.1, 1, 10}, and trees with depth in {2, 4, 6} and minimum leaf size in {1, 5}, with unweighted/balanced variants of every learned model. Five shared seed-42 stratified folds inside development-train fit preprocessing independently; all candidates also receive the fixed validation check. CV was chosen upfront because the initial single split and only 48 healthy validation records do not establish stable superiority. No search expansion occurred.
+
+The declared 0.005 tolerance and simplicity ordering select the **unweighted depth-6 tree with minimum five rows per leaf**. Mean CV macro F1 is **0.6060**, with fold SD **0.0132**. Validation macro F1 is **0.6369**, accuracy **0.6625**, and log loss **2.0644**. The tree improves class F1 while giving much poorer log loss than the original logistic model (0.8177), reflecting overconfident leaf probabilities. Weighting helps some shallow/strongly regularized configurations but does not win overall. Ordinary argmax decisions remain in use.
+
+[The selection report](./MODEL_SELECTION.md) explains the comparison and per-class behavior. [The full summary](./model_selection.json) binds the selected settings, feature allowlist, 27 transformed names, preprocessing state, fold memberships/results, package versions, and artifact hash to the dataset and membership hashes. [The executed notebook](../notebooks/02c_model_selection.ipynb) runs offline with a guard rejecting test-table loading. Serialization reproduces validation probabilities; raw source, saved memberships, and earlier candidate artifacts remain unchanged. All 32 tests pass.
+
+This freezes a development configuration fitted on 1,600 rows. Next is Step 10 robustness, followed by the Step 11 all-training refit and final test evaluation. No test results have been opened. The synthetic-data limitation remains; selection performance does not validate real-plant diagnosis. Course connections: lecture Section 6.8, Assignment 3 Q4–Q5 (selection optimism), and Assignment 2 Q9–Q11 (regularization/conditioning).
+
 ## Problem definition — Step 1
 
 Status: defined before implementation or inspection of model results. This section records the decisions required by Step 1 of [the working checklist](../ATTACK_PLAN.md), using [the project plan](../PLAN.md) and the course materials below.

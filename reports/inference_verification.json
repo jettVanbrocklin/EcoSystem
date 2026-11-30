@@ -1,0 +1,221 @@
+{
+  "status": "offline local inference verified",
+  "interpreter": "C:\\Users\\jettw\\Documents\\Fall2026\\ML\\EcoSystem\\.venv\\Scripts\\python.exe",
+  "metadata": "models/final_selected_pipeline.metadata.json",
+  "metadata_sha256": "5ab67bc20666deeb16cdd6698d8e1ffd34904145dd7354cfeceea6be1327161a",
+  "model_sha256": "ca4729468ba4135a578262a1576718fdb459c7a7764ad793e754841f639f6d0e",
+  "bundle_metadata": {
+    "format_version": 1,
+    "artifact_filename": "final_selected_pipeline.joblib",
+    "artifact_sha256": "ca4729468ba4135a578262a1576718fdb459c7a7764ad793e754841f639f6d0e",
+    "frozen_manifest_sha256": "7fe5a9b4aa3012bc299afd7d35b3206405ddd645321128371363b487f3184243",
+    "frozen_at_utc": "2026-11-30T00:42:43.137481+00:00",
+    "fit_rows": 2000,
+    "dataset_revision": "d7b9f23bce2f5cf02c3be85c38506cf386d9d0b2",
+    "source_sha256": {
+      "train.csv": "15bd6bc0fccf0a9db831b263e2a884dfb62227dad22ba54d3cd16ccaf31c2964",
+      "test.csv": "07cf4d6a665aeed2796fe71524593b8074c0248d21b1d9bc41240b94c531f57d"
+    },
+    "features": [
+      "air_humidity_pct",
+      "soil_humidity_pct",
+      "ethylene_ppm",
+      "co2_ppm",
+      "o2_ppm",
+      "ldr_on_plant",
+      "leaf_color_index",
+      "temperature_c",
+      "plant_type",
+      "habitat",
+      "season"
+    ],
+    "excluded_columns": [
+      "record_id",
+      "health_score",
+      "health_class"
+    ],
+    "class_order": [
+      "healthy",
+      "moderate_stress",
+      "high_stress"
+    ],
+    "class_to_probability_column": {
+      "healthy": 0,
+      "moderate_stress": 1,
+      "high_stress": 2
+    },
+    "transformed_features": [
+      "numeric__air_humidity_pct",
+      "numeric__soil_humidity_pct",
+      "numeric__ethylene_ppm",
+      "numeric__co2_ppm",
+      "numeric__o2_ppm",
+      "numeric__ldr_on_plant",
+      "numeric__leaf_color_index",
+      "numeric__temperature_c",
+      "categorical__plant_type_aloe_vera",
+      "categorical__plant_type_basil",
+      "categorical__plant_type_lettuce",
+      "categorical__plant_type_mint",
+      "categorical__plant_type_pothos",
+      "categorical__plant_type_rose",
+      "categorical__plant_type_snake_plant",
+      "categorical__plant_type_tomato",
+      "categorical__habitat_arid_garden",
+      "categorical__habitat_garden",
+      "categorical__habitat_greenhouse",
+      "categorical__habitat_hydroponic",
+      "categorical__habitat_indoor",
+      "categorical__habitat_shade_house",
+      "categorical__season_autumn",
+      "categorical__season_monsoon",
+      "categorical__season_spring",
+      "categorical__season_summer",
+      "categorical__season_winter"
+    ],
+    "preprocessing_state": {
+      "numeric_medians": [
+        59.8,
+        48.6,
+        1.2215,
+        789.85,
+        19.81,
+        508.0,
+        60.5,
+        23.0
+      ],
+      "numeric_mean": [
+        59.6036,
+        48.94755,
+        1.2343159999999997,
+        789.9086000000001,
+        19.856690000000004,
+        518.8865,
+        59.883300000000006,
+        22.82795
+      ],
+      "numeric_scale": [
+        19.898756168162876,
+        23.521013456003548,
+        0.7102317228510706,
+        266.8496603258846,
+        0.9659421017328109,
+        290.43585800956123,
+        23.280563376129884,
+        8.638375066961379
+      ],
+      "numeric_variance": [
+        395.96049704000006,
+        553.2380739975,
+        0.504429100144,
+        71208.74121603998,
+        0.9330441439,
+        84352.98761775,
+        541.98463111,
+        74.62152379749999
+      ],
+      "categorical_modes": [
+        "pothos",
+        "greenhouse",
+        "summer"
+      ],
+      "categories": [
+        [
+          "aloe_vera",
+          "basil",
+          "lettuce",
+          "mint",
+          "pothos",
+          "rose",
+          "snake_plant",
+          "tomato"
+        ],
+        [
+          "arid_garden",
+          "garden",
+          "greenhouse",
+          "hydroponic",
+          "indoor",
+          "shade_house"
+        ],
+        [
+          "autumn",
+          "monsoon",
+          "spring",
+          "summer",
+          "winter"
+        ]
+      ]
+    },
+    "selected_candidate": "tree_d6_leaf5_none",
+    "estimator": "DecisionTreeClassifier",
+    "parameters": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 6,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 5,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    },
+    "model_seed": 42,
+    "package_versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0"
+    },
+    "decision_rule": "frozen estimator.predict argmax; no inference-time thresholds or calibration",
+    "limitations": "Educational synthetic-data model; probabilities are not calibrated real-plant risk estimates."
+  },
+  "fresh_process_returncode": 0,
+  "fresh_process_stderr": "",
+  "network_blocked": true,
+  "dataset_loading_blocked_in_fresh_process": true,
+  "fitting_blocked_in_fresh_process": true,
+  "verification_rows": 3,
+  "cases": [
+    "valid feature-only row",
+    "missing numeric and categorical values",
+    "unseen categories"
+  ],
+  "predicted_labels_match_exactly": true,
+  "probabilities_match_exactly": true,
+  "fitted_state_unchanged": true,
+  "protected_artifacts_unchanged": {
+    "reports/final_evaluation.csv": "71a468519fac1d1c925ab0ea4fc8e794bbef064cd0ea214e91f08c8ed1e35377",
+    "reports/final_evaluation.json": "f17a7ba96b484445d37a85f86ec44ae56f18a6b88f46b17c588a25bb7b3b6693",
+    "reports/FINAL_EVALUATION.md": "7a4d001314acabf4751ccea4d16c8fcecf5c7e91c46758ca5602c460f8f0432c",
+    "reports/final_evaluation_observations.json": "5d99b1610c48c6947ad55b99e87af60a2451e8c7458fab123c9c8dc0c6ec7c5f",
+    "reports/FINAL_EVALUATION_PROTOCOL.json": "782ff906e75ad5b836c54c00e4aae68f65bae2200abff1dad852428e08484b25",
+    "reports/final_evaluation_started.json": "653a6b426c5e033536d9555ab79de7676015f694af1299168d77730416f5255d",
+    "reports/final_model_manifest.json": "7fe5a9b4aa3012bc299afd7d35b3206405ddd645321128371363b487f3184243",
+    "reports/final_test_predictions.csv": "36678c8089ca7d330e3aab32587da5d7be3915c556c7245dea8a8afa3264678a",
+    "models/development_logistic_regression.joblib": "7260eef4cf2a8a22107ea076452150b8f1af0b9f8af62b91ac17a3f6abb2bbca",
+    "models/development_majority.joblib": "b2d9a832580202835c12ea43d35d3f1043a3fe90907838b599ea0d17ab1c2950",
+    "models/development_preprocessor.joblib": "63765afc6e4034f4281502ccc59d377b07c36a8750d58af92e6a171358a0f7bc",
+    "models/development_prior_probability.joblib": "5dd7fc2bbaae8315d96d089f4b217955caf77cf9a2ca07f6da882c7fa0d6085d",
+    "models/development_shallow_tree.joblib": "a482fc8c30194aaa177319ceebad910160bff37d8e741a1cd33922ef5f75a644",
+    "models/educational_softmax.joblib": "3e85bf3e047e83d70a60aa058f6862c5854ecfd8ff9e8ebf1bbb6680a09ed2c6",
+    "models/final_logistic_reference_pipeline.joblib": "fe13ed3ac750e7adbb3934a14b330fba9feafeefa6f5cf2133cf3bba663c5a0c",
+    "models/final_majority_pipeline.joblib": "da401e594d14f29ce21f6fafb0ab4fb8ba45e5bbacfa19cfcb1253cb6ab1cdbf",
+    "models/final_prior_probability_pipeline.joblib": "acd053670c05a4fccdf6904a97711be75ca693c872afb44222b65c0d9db137ef",
+    "models/final_selected_pipeline.joblib": "ca4729468ba4135a578262a1576718fdb459c7a7764ad793e754841f639f6d0e",
+    "models/selected_development_pipeline.joblib": "7de932eeab789e3f43e7695a18f8c4b041e014aaf2d93f33b70017d0e4539673"
+  },
+  "example_input": "examples/plant_measurements.csv",
+  "example_output": "reports/inference_example_predictions.csv",
+  "example_prediction": {
+    "row_number": 1,
+    "predicted_class": "healthy",
+    "probability_healthy": 0.5739910313901345,
+    "probability_moderate_stress": 0.38565022421524664,
+    "probability_high_stress": 0.04035874439461883
+  }
+}

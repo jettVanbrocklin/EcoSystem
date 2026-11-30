@@ -1,0 +1,2 @@
+air_humidity_pct,soil_humidity_pct,ethylene_ppm,co2_ppm,o2_ppm,ldr_on_plant,leaf_color_index,temperature_c,plant_type,habitat,season
+60,45,0.2,700,20.5,500,75,24,pothos,indoor,summer

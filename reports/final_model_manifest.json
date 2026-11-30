@@ -1,0 +1,651 @@
+{
+  "status": "frozen before final test-table loading",
+  "frozen_at_utc": "2026-11-30T00:42:43.137481+00:00",
+  "protocol_sha256": "782ff906e75ad5b836c54c00e4aae68f65bae2200abff1dad852428e08484b25",
+  "protocol": {
+    "step": 11,
+    "declared_before_test_evaluation": true,
+    "selected_model": "exact Step 9 selected parameters and Step 10 retain decision; full 11-feature pipeline",
+    "training": "refit all four complete fresh pipelines on all 2000 provided training records; freeze artifacts and manifest before loading test",
+    "model_order": [
+      "selected",
+      "majority",
+      "prior_probability",
+      "logistic_reference"
+    ],
+    "baselines": {
+      "majority": {
+        "strategy": "most_frequent",
+        "random_state": 42
+      },
+      "prior_probability": {
+        "strategy": "prior",
+        "random_state": 42
+      },
+      "logistic_reference": {
+        "C": 1.0,
+        "solver": "lbfgs",
+        "l1_ratio": 0.0,
+        "tol": 0.0001,
+        "max_iter": 1000,
+        "class_weight": null,
+        "random_state": 42
+      }
+    },
+    "primary_metric": "macro_f1",
+    "decision_rule": "ordinary estimator argmax; no threshold, calibration, weighting, or model changes from test observations",
+    "probability_class_order": [
+      "healthy",
+      "moderate_stress",
+      "high_stress"
+    ],
+    "calibration": {
+      "bins": 10,
+      "edges": "equal-width on [0,1]; left-closed/right-open except final closed bin",
+      "plot_models": [
+        "selected",
+        "logistic_reference"
+      ],
+      "interval": "95% Wilson interval for observed one-vs-rest frequency; descriptive only",
+      "small_bin_below": 20
+    },
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 42,
+      "method": "ordinary row bootstrap of the fixed 500 test predictions; identical sampled row indices across models",
+      "interval": "95% percentile [2.5,97.5]",
+      "metrics": [
+        "accuracy",
+        "macro_f1"
+      ],
+      "interpretation": "conditional on this fitted model and synthetic sample; excludes training/model-selection uncertainty"
+    },
+    "distribution_diagnostics": "after freeze/test prediction: class balance; numeric missingness/range/mean/sample SD and mean shift divided by training SD; category counts/proportions/unseen categories and total variation; descriptive only, no tuning",
+    "one_time_boundary": "save a start marker before first test-table load and a hash-bound observation checkpoint immediately after predictions; later runs reuse saved predictions and distribution summaries without test loading, fitting, or inference",
+    "partial_failure": "if a start marker exists without a complete prediction checkpoint, stop for explicit investigation rather than silently reopening test",
+    "next_step": "Step 12 offline inference, followed by Step 13 explanation/reproducibility; no further model selection on this test"
+  },
+  "dataset_revision": "d7b9f23bce2f5cf02c3be85c38506cf386d9d0b2",
+  "source_sha256": {
+    "train.csv": "15bd6bc0fccf0a9db831b263e2a884dfb62227dad22ba54d3cd16ccaf31c2964",
+    "test.csv": "07cf4d6a665aeed2796fe71524593b8074c0248d21b1d9bc41240b94c531f57d"
+  },
+  "membership_sha256": "27ae396b2ad841cf89ee153e6b61609064efc5acd7f8916114505cb9fa88490e",
+  "dependency_sha256": {
+    "reports/model_selection.json": "af3c7efe0df7d6834ba5673d729eb96fd2caedf837dbc7a765a03ab2db26e08d",
+    "reports/SELECTION_PROTOCOL.json": "a2fedc2d69df304253f7aa8e1e0c0a58a8487a186ceea2d8c88441bafa18958b",
+    "reports/robustness.json": "83d8235687ddbfbdd003d440674a1573b9ed3d2c911a57eff9c4282c978f0f4e",
+    "reports/ROBUSTNESS_PROTOCOL.json": "45be96d79df91f4e9738f39dbf87bfef166e5856223a261634e5f7275dc4f02f",
+    "reports/ROBUSTNESS_DECISION.md": "7239ed88446da53acb8700e35f08188b16a02d43539701836d7e4fe67b5dd213",
+    "data/processed/split_membership.csv": "27ae396b2ad841cf89ee153e6b61609064efc5acd7f8916114505cb9fa88490e",
+    "data/processed/split_metadata.json": "cd56a1e151f6dd06e1e6af6e6c7a95a1443f905b981ef27ec028db9214b17f19",
+    "models/development_logistic_regression.joblib": "7260eef4cf2a8a22107ea076452150b8f1af0b9f8af62b91ac17a3f6abb2bbca",
+    "models/development_majority.joblib": "b2d9a832580202835c12ea43d35d3f1043a3fe90907838b599ea0d17ab1c2950",
+    "models/development_preprocessor.joblib": "63765afc6e4034f4281502ccc59d377b07c36a8750d58af92e6a171358a0f7bc",
+    "models/development_prior_probability.joblib": "5dd7fc2bbaae8315d96d089f4b217955caf77cf9a2ca07f6da882c7fa0d6085d",
+    "models/development_shallow_tree.joblib": "a482fc8c30194aaa177319ceebad910160bff37d8e741a1cd33922ef5f75a644",
+    "models/educational_softmax.joblib": "3e85bf3e047e83d70a60aa058f6862c5854ecfd8ff9e8ebf1bbb6680a09ed2c6",
+    "models/selected_development_pipeline.joblib": "7de932eeab789e3f43e7695a18f8c4b041e014aaf2d93f33b70017d0e4539673"
+  },
+  "source_code_sha256": {
+    "src/__init__.py": "19e786ca96d0426d5d7471ac719a3fd60b0878413ba6a0add466f0cc38020ef8",
+    "src/compare_models.py": "ee187c610ba676b3a6a5edcf7e1af87207123e6e6f5b581a327186d11d41666c",
+    "src/config.py": "19fb1f01bd1320b5585a33d8e87016f34fead03036f66692219713d2d4dabb22",
+    "src/data.py": "d27b18e0b65247b90618d030afb8b750876acab758a6307be321c3106fb6b3cb",
+    "src/download_data.py": "10599de1722486f814044dd8304ac35a778de94339fadac54b23672140bdc21f",
+    "src/eda.py": "59010ef08c7d8b464005e27ea93434e230b5843b4d5412ca1a4b158b049080aa",
+    "src/evaluate.py": "55164c9d8ec0d03a4e86d3c872204ae15125e74a0d934e5b7aeff1013ff9e31f",
+    "src/final_diagnostics.py": "dde25406ec9738fce490658af7e49a55dc8b12233b0383af89e7909bcd23f994",
+    "src/final_evaluation.py": "ef8780ff9c5ab25196eb2b139aa9f6b8edecd0bea3a9273c4e86181b1e762d52",
+    "src/pipeline.py": "db93c63eb72934d129803c4eb0353f51914ac515a4d866799f5a5ff0d7db2423",
+    "src/robustness.py": "7168f1b150573299bfedfe203dd34e357d8de3a0bcde296675aaa94f6220cb4d",
+    "src/schema.py": "b7b5d238e64c4f94dc587cf14ba2f470b75630ced9b3520ab40119519ec5dc77",
+    "src/select_model.py": "fc6198368373589800a9e3aa17982ffc0fd7a3f0823060f2055cce258a3e2e29",
+    "src/softmax.py": "1467cc8bfe2ae80e7dbfe468c33fa0935ec2530e6f2a1cd66071c904d23e26b4",
+    "src/softmax_experiment.py": "f455cf1577f296acb1fbdd52045b01e96fa44e25fb358df7f61c50b18bbaa5f2",
+    "src/splits.py": "58083aec9668e8fa04dfbad63a13bcf2cfc85afffb46e45240472d1320151cda"
+  },
+  "selected_candidate": "tree_d6_leaf5_none",
+  "features": [
+    "air_humidity_pct",
+    "soil_humidity_pct",
+    "ethylene_ppm",
+    "co2_ppm",
+    "o2_ppm",
+    "ldr_on_plant",
+    "leaf_color_index",
+    "temperature_c",
+    "plant_type",
+    "habitat",
+    "season"
+  ],
+  "excluded_columns": [
+    "record_id",
+    "health_score",
+    "health_class"
+  ],
+  "class_order": [
+    "healthy",
+    "moderate_stress",
+    "high_stress"
+  ],
+  "class_to_probability_column": {
+    "healthy": 0,
+    "moderate_stress": 1,
+    "high_stress": 2
+  },
+  "package_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "models": {
+    "selected": {
+      "estimator": "DecisionTreeClassifier",
+      "parameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 6,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "artifact": "models/final_selected_pipeline.joblib",
+      "artifact_sha256": "ca4729468ba4135a578262a1576718fdb459c7a7764ad793e754841f639f6d0e",
+      "fit_rows": 2000,
+      "fit_warnings": [],
+      "estimator_class_order": [
+        "healthy",
+        "high_stress",
+        "moderate_stress"
+      ],
+      "transformed_features": [
+        "numeric__air_humidity_pct",
+        "numeric__soil_humidity_pct",
+        "numeric__ethylene_ppm",
+        "numeric__co2_ppm",
+        "numeric__o2_ppm",
+        "numeric__ldr_on_plant",
+        "numeric__leaf_color_index",
+        "numeric__temperature_c",
+        "categorical__plant_type_aloe_vera",
+        "categorical__plant_type_basil",
+        "categorical__plant_type_lettuce",
+        "categorical__plant_type_mint",
+        "categorical__plant_type_pothos",
+        "categorical__plant_type_rose",
+        "categorical__plant_type_snake_plant",
+        "categorical__plant_type_tomato",
+        "categorical__habitat_arid_garden",
+        "categorical__habitat_garden",
+        "categorical__habitat_greenhouse",
+        "categorical__habitat_hydroponic",
+        "categorical__habitat_indoor",
+        "categorical__habitat_shade_house",
+        "categorical__season_autumn",
+        "categorical__season_monsoon",
+        "categorical__season_spring",
+        "categorical__season_summer",
+        "categorical__season_winter"
+      ],
+      "preprocessing_state": {
+        "numeric_medians": [
+          59.8,
+          48.6,
+          1.2215,
+          789.85,
+          19.81,
+          508.0,
+          60.5,
+          23.0
+        ],
+        "numeric_mean": [
+          59.6036,
+          48.94755,
+          1.2343159999999997,
+          789.9086000000001,
+          19.856690000000004,
+          518.8865,
+          59.883300000000006,
+          22.82795
+        ],
+        "numeric_scale": [
+          19.898756168162876,
+          23.521013456003548,
+          0.7102317228510706,
+          266.8496603258846,
+          0.9659421017328109,
+          290.43585800956123,
+          23.280563376129884,
+          8.638375066961379
+        ],
+        "numeric_variance": [
+          395.96049704000006,
+          553.2380739975,
+          0.504429100144,
+          71208.74121603998,
+          0.9330441439,
+          84352.98761775,
+          541.98463111,
+          74.62152379749999
+        ],
+        "categorical_modes": [
+          "pothos",
+          "greenhouse",
+          "summer"
+        ],
+        "categories": [
+          [
+            "aloe_vera",
+            "basil",
+            "lettuce",
+            "mint",
+            "pothos",
+            "rose",
+            "snake_plant",
+            "tomato"
+          ],
+          [
+            "arid_garden",
+            "garden",
+            "greenhouse",
+            "hydroponic",
+            "indoor",
+            "shade_house"
+          ],
+          [
+            "autumn",
+            "monsoon",
+            "spring",
+            "summer",
+            "winter"
+          ]
+        ]
+      },
+      "serialization_verified": true
+    },
+    "majority": {
+      "estimator": "DummyClassifier",
+      "parameters": {
+        "constant": null,
+        "random_state": 42,
+        "strategy": "most_frequent"
+      },
+      "artifact": "models/final_majority_pipeline.joblib",
+      "artifact_sha256": "da401e594d14f29ce21f6fafb0ab4fb8ba45e5bbacfa19cfcb1253cb6ab1cdbf",
+      "fit_rows": 2000,
+      "fit_warnings": [],
+      "estimator_class_order": [
+        "healthy",
+        "high_stress",
+        "moderate_stress"
+      ],
+      "transformed_features": [
+        "numeric__air_humidity_pct",
+        "numeric__soil_humidity_pct",
+        "numeric__ethylene_ppm",
+        "numeric__co2_ppm",
+        "numeric__o2_ppm",
+        "numeric__ldr_on_plant",
+        "numeric__leaf_color_index",
+        "numeric__temperature_c",
+        "categorical__plant_type_aloe_vera",
+        "categorical__plant_type_basil",
+        "categorical__plant_type_lettuce",
+        "categorical__plant_type_mint",
+        "categorical__plant_type_pothos",
+        "categorical__plant_type_rose",
+        "categorical__plant_type_snake_plant",
+        "categorical__plant_type_tomato",
+        "categorical__habitat_arid_garden",
+        "categorical__habitat_garden",
+        "categorical__habitat_greenhouse",
+        "categorical__habitat_hydroponic",
+        "categorical__habitat_indoor",
+        "categorical__habitat_shade_house",
+        "categorical__season_autumn",
+        "categorical__season_monsoon",
+        "categorical__season_spring",
+        "categorical__season_summer",
+        "categorical__season_winter"
+      ],
+      "preprocessing_state": {
+        "numeric_medians": [
+          59.8,
+          48.6,
+          1.2215,
+          789.85,
+          19.81,
+          508.0,
+          60.5,
+          23.0
+        ],
+        "numeric_mean": [
+          59.6036,
+          48.94755,
+          1.2343159999999997,
+          789.9086000000001,
+          19.856690000000004,
+          518.8865,
+          59.883300000000006,
+          22.82795
+        ],
+        "numeric_scale": [
+          19.898756168162876,
+          23.521013456003548,
+          0.7102317228510706,
+          266.8496603258846,
+          0.9659421017328109,
+          290.43585800956123,
+          23.280563376129884,
+          8.638375066961379
+        ],
+        "numeric_variance": [
+          395.96049704000006,
+          553.2380739975,
+          0.504429100144,
+          71208.74121603998,
+          0.9330441439,
+          84352.98761775,
+          541.98463111,
+          74.62152379749999
+        ],
+        "categorical_modes": [
+          "pothos",
+          "greenhouse",
+          "summer"
+        ],
+        "categories": [
+          [
+            "aloe_vera",
+            "basil",
+            "lettuce",
+            "mint",
+            "pothos",
+            "rose",
+            "snake_plant",
+            "tomato"
+          ],
+          [
+            "arid_garden",
+            "garden",
+            "greenhouse",
+            "hydroponic",
+            "indoor",
+            "shade_house"
+          ],
+          [
+            "autumn",
+            "monsoon",
+            "spring",
+            "summer",
+            "winter"
+          ]
+        ]
+      },
+      "serialization_verified": true
+    },
+    "prior_probability": {
+      "estimator": "DummyClassifier",
+      "parameters": {
+        "constant": null,
+        "random_state": 42,
+        "strategy": "prior"
+      },
+      "artifact": "models/final_prior_probability_pipeline.joblib",
+      "artifact_sha256": "acd053670c05a4fccdf6904a97711be75ca693c872afb44222b65c0d9db137ef",
+      "fit_rows": 2000,
+      "fit_warnings": [],
+      "estimator_class_order": [
+        "healthy",
+        "high_stress",
+        "moderate_stress"
+      ],
+      "transformed_features": [
+        "numeric__air_humidity_pct",
+        "numeric__soil_humidity_pct",
+        "numeric__ethylene_ppm",
+        "numeric__co2_ppm",
+        "numeric__o2_ppm",
+        "numeric__ldr_on_plant",
+        "numeric__leaf_color_index",
+        "numeric__temperature_c",
+        "categorical__plant_type_aloe_vera",
+        "categorical__plant_type_basil",
+        "categorical__plant_type_lettuce",
+        "categorical__plant_type_mint",
+        "categorical__plant_type_pothos",
+        "categorical__plant_type_rose",
+        "categorical__plant_type_snake_plant",
+        "categorical__plant_type_tomato",
+        "categorical__habitat_arid_garden",
+        "categorical__habitat_garden",
+        "categorical__habitat_greenhouse",
+        "categorical__habitat_hydroponic",
+        "categorical__habitat_indoor",
+        "categorical__habitat_shade_house",
+        "categorical__season_autumn",
+        "categorical__season_monsoon",
+        "categorical__season_spring",
+        "categorical__season_summer",
+        "categorical__season_winter"
+      ],
+      "preprocessing_state": {
+        "numeric_medians": [
+          59.8,
+          48.6,
+          1.2215,
+          789.85,
+          19.81,
+          508.0,
+          60.5,
+          23.0
+        ],
+        "numeric_mean": [
+          59.6036,
+          48.94755,
+          1.2343159999999997,
+          789.9086000000001,
+          19.856690000000004,
+          518.8865,
+          59.883300000000006,
+          22.82795
+        ],
+        "numeric_scale": [
+          19.898756168162876,
+          23.521013456003548,
+          0.7102317228510706,
+          266.8496603258846,
+          0.9659421017328109,
+          290.43585800956123,
+          23.280563376129884,
+          8.638375066961379
+        ],
+        "numeric_variance": [
+          395.96049704000006,
+          553.2380739975,
+          0.504429100144,
+          71208.74121603998,
+          0.9330441439,
+          84352.98761775,
+          541.98463111,
+          74.62152379749999
+        ],
+        "categorical_modes": [
+          "pothos",
+          "greenhouse",
+          "summer"
+        ],
+        "categories": [
+          [
+            "aloe_vera",
+            "basil",
+            "lettuce",
+            "mint",
+            "pothos",
+            "rose",
+            "snake_plant",
+            "tomato"
+          ],
+          [
+            "arid_garden",
+            "garden",
+            "greenhouse",
+            "hydroponic",
+            "indoor",
+            "shade_house"
+          ],
+          [
+            "autumn",
+            "monsoon",
+            "spring",
+            "summer",
+            "winter"
+          ]
+        ]
+      },
+      "serialization_verified": true
+    },
+    "logistic_reference": {
+      "estimator": "LogisticRegression",
+      "parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "artifact": "models/final_logistic_reference_pipeline.joblib",
+      "artifact_sha256": "fe13ed3ac750e7adbb3934a14b330fba9feafeefa6f5cf2133cf3bba663c5a0c",
+      "fit_rows": 2000,
+      "fit_warnings": [],
+      "estimator_class_order": [
+        "healthy",
+        "high_stress",
+        "moderate_stress"
+      ],
+      "transformed_features": [
+        "numeric__air_humidity_pct",
+        "numeric__soil_humidity_pct",
+        "numeric__ethylene_ppm",
+        "numeric__co2_ppm",
+        "numeric__o2_ppm",
+        "numeric__ldr_on_plant",
+        "numeric__leaf_color_index",
+        "numeric__temperature_c",
+        "categorical__plant_type_aloe_vera",
+        "categorical__plant_type_basil",
+        "categorical__plant_type_lettuce",
+        "categorical__plant_type_mint",
+        "categorical__plant_type_pothos",
+        "categorical__plant_type_rose",
+        "categorical__plant_type_snake_plant",
+        "categorical__plant_type_tomato",
+        "categorical__habitat_arid_garden",
+        "categorical__habitat_garden",
+        "categorical__habitat_greenhouse",
+        "categorical__habitat_hydroponic",
+        "categorical__habitat_indoor",
+        "categorical__habitat_shade_house",
+        "categorical__season_autumn",
+        "categorical__season_monsoon",
+        "categorical__season_spring",
+        "categorical__season_summer",
+        "categorical__season_winter"
+      ],
+      "preprocessing_state": {
+        "numeric_medians": [
+          59.8,
+          48.6,
+          1.2215,
+          789.85,
+          19.81,
+          508.0,
+          60.5,
+          23.0
+        ],
+        "numeric_mean": [
+          59.6036,
+          48.94755,
+          1.2343159999999997,
+          789.9086000000001,
+          19.856690000000004,
+          518.8865,
+          59.883300000000006,
+          22.82795
+        ],
+        "numeric_scale": [
+          19.898756168162876,
+          23.521013456003548,
+          0.7102317228510706,
+          266.8496603258846,
+          0.9659421017328109,
+          290.43585800956123,
+          23.280563376129884,
+          8.638375066961379
+        ],
+        "numeric_variance": [
+          395.96049704000006,
+          553.2380739975,
+          0.504429100144,
+          71208.74121603998,
+          0.9330441439,
+          84352.98761775,
+          541.98463111,
+          74.62152379749999
+        ],
+        "categorical_modes": [
+          "pothos",
+          "greenhouse",
+          "summer"
+        ],
+        "categories": [
+          [
+            "aloe_vera",
+            "basil",
+            "lettuce",
+            "mint",
+            "pothos",
+            "rose",
+            "snake_plant",
+            "tomato"
+          ],
+          [
+            "arid_garden",
+            "garden",
+            "greenhouse",
+            "hydroponic",
+            "indoor",
+            "shade_house"
+          ],
+          [
+            "autumn",
+            "monsoon",
+            "spring",
+            "summer",
+            "winter"
+          ]
+        ]
+      },
+      "serialization_verified": true
+    }
+  }
+}

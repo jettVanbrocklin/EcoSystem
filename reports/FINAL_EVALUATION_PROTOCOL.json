@@ -1,0 +1,21 @@
+{
+  "step": 11,
+  "declared_before_test_evaluation": true,
+  "selected_model": "exact Step 9 selected parameters and Step 10 retain decision; full 11-feature pipeline",
+  "training": "refit all four complete fresh pipelines on all 2000 provided training records; freeze artifacts and manifest before loading test",
+  "model_order": ["selected", "majority", "prior_probability", "logistic_reference"],
+  "baselines": {
+    "majority": {"strategy": "most_frequent", "random_state": 42},
+    "prior_probability": {"strategy": "prior", "random_state": 42},
+    "logistic_reference": {"C": 1.0, "solver": "lbfgs", "l1_ratio": 0.0, "tol": 0.0001, "max_iter": 1000, "class_weight": null, "random_state": 42}
+  },
+  "primary_metric": "macro_f1",
+  "decision_rule": "ordinary estimator argmax; no threshold, calibration, weighting, or model changes from test observations",
+  "probability_class_order": ["healthy", "moderate_stress", "high_stress"],
+  "calibration": {"bins": 10, "edges": "equal-width on [0,1]; left-closed/right-open except final closed bin", "plot_models": ["selected", "logistic_reference"], "interval": "95% Wilson interval for observed one-vs-rest frequency; descriptive only", "small_bin_below": 20},
+  "bootstrap": {"resamples": 2000, "seed": 42, "method": "ordinary row bootstrap of the fixed 500 test predictions; identical sampled row indices across models", "interval": "95% percentile [2.5,97.5]", "metrics": ["accuracy", "macro_f1"], "interpretation": "conditional on this fitted model and synthetic sample; excludes training/model-selection uncertainty"},
+  "distribution_diagnostics": "after freeze/test prediction: class balance; numeric missingness/range/mean/sample SD and mean shift divided by training SD; category counts/proportions/unseen categories and total variation; descriptive only, no tuning",
+  "one_time_boundary": "save a start marker before first test-table load and a hash-bound observation checkpoint immediately after predictions; later runs reuse saved predictions and distribution summaries without test loading, fitting, or inference",
+  "partial_failure": "if a start marker exists without a complete prediction checkpoint, stop for explicit investigation rather than silently reopening test",
+  "next_step": "Step 12 offline inference, followed by Step 13 explanation/reproducibility; no further model selection on this test"
+}
