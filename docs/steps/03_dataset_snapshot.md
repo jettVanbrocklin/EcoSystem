@@ -34,3 +34,22 @@ The raw snapshot becomes the fixed foundation from which Step 4 derives membersh
 | [Raw-data directory](../../data/raw/) | Local original CSVs, source card, and manifest; these generated resources are ignored by Git. |
 | [Snapshot tests](../../tests/test_data.py) | Offline, corruption, partial-snapshot, and validation checks on fixtures. |
 | [Local setup](../../LOCAL_SETUP.md) | One-time acquisition command and subsequent offline loading instructions. |
+
+## 5 Glossary
+
+- **Dataset snapshot:** A preserved copy of the data as it existed at a particular version, rather than a live connection to changing upstream files.
+- **Immutable:** Intended to remain unchanged after acquisition. Here the original raw files are preserved, and derived outputs go elsewhere.
+- **Pinned revision:** The exact source version chosen for acquisition. Its identifier distinguishes that version from future changes to the dataset.
+- **CSV:** Comma-separated values, a text format representing rows and named columns.
+- **Dataset card:** Documentation accompanying a dataset, describing its construction, intended use, and limitations.
+- **Standard library:** Modules included with Python itself, as opposed to separately installed packages.
+- **Metadata:** Information describing the files and acquisition, such as URLs, revision, time, sizes, and checksums.
+- **SHA-256:** A hashing algorithm that computes a 256-bit fingerprint from bytes. Matching hashes provide a strong check that the recorded file bytes have not changed; they do not establish that the data is scientifically valid.
+- **Checksum or hash:** A computed file fingerprint used to detect changed or corrupted bytes.
+- **Manifest:** A structured inventory describing the expected dataset files and the properties used to verify them.
+- **Schema:** The expected table structure, including required column names and what kinds of values they contain.
+- **Dtype:** Data type, such as numeric values or text. Parsing means converting stored text into the representation the program uses.
+- **Training and test splits:** Separate data portions: training supports fitting/development, while the reserved test portion supplies the final evaluation after choices are fixed.
+- **Synthetic fixture:** A small artificial dataset created specifically to test software behavior, rather than using the real project test split.
+- **Provenance:** The recorded origin and processing history that connects a result to its specific inputs and methods.
+- **Corruption:** An unintended change to stored data that makes its bytes differ from the preserved source.

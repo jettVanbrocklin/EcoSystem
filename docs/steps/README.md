@@ -25,3 +25,21 @@ The full pipeline uses 2,000 provided training records and 500 provided test rec
 Resource links are relative to the repository. Raw data, processed memberships, fitted models, figures, environments, and kernel files are local generated resources and are ignored by Git; links to those resources work in the completed local workspace but require the preserved bundle on another computer. Source code, reports, saved final predictions, and executed notebooks are tracked.
 
 These are explanations of the completed experiment, not instructions to rerun development in place over frozen evidence. Use [the disposable-copy reproduction workflow](../../reports/REPRODUCIBILITY.md) when checking the finished project. The synthetic-data and real-plant validity limits apply throughout.
+
+Every step guide ends with its own glossary, so technical terms can be read in context without depending on another document.
+
+## Glossary
+
+- **Pipeline:** The connected sequence of data preparation, modeling, evaluation, and prediction stages; within code, a pipeline can also be a single object containing ordered transformations and a classifier.
+- **Logistic regression:** A model that converts weighted input scores into class probabilities, used here as the main mathematical teaching example.
+- **Decision tree:** A classifier that routes inputs through feature-based splits to final regions containing class predictions.
+- **Training, validation, and test:** Data used for fitting, development checks, and final evaluation after choices are fixed, respectively.
+- **Predictor or feature:** An input available to the model. A label or target is the answer it is trained to predict.
+- **Refit:** Fitting a new model instance with already selected settings, such as the final fit using all 2,000 training rows.
+- **Frozen model:** A fitted model with its settings, learned transformations, and identity fixed before final test evaluation.
+- **Saved evidence replay:** Rebuilding reports from already recorded predictions and summaries rather than predicting on the test set again.
+- **Synthetic data:** Records produced by generation rules or simulation, not independent field observations of plants.
+- **Artifact:** A saved product of the workflow, such as a model file, prediction table, or executed notebook.
+- **Repository and Git:** The project folder and its version history; Git records selected source, documentation, and result files in checkpoints.
+- **Ignored file:** A local file excluded from ordinary Git staging, such as generated raw data or a fitted model. It may exist in the completed workspace without being included in a clone.
+- **Reproducibility:** Repeating the documented computations under the recorded conditions and recovering the expected results.

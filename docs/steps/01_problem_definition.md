@@ -37,3 +37,26 @@ Fixing the metric and selection rule early also prevents choosing whichever meas
 | [Working checklist](../../ATTACK_PLAN.md) | Step 1 decisions and how later steps implemented them. |
 | [Feature and class definitions](../../src/schema.py) | The final programmatic predictor, target, exclusion, and class lists. |
 | [Lecture notes](../../documents/COE379L_lecture_notes%20%281%29.pdf) | Chapter 1 and Sections 7.5–7.6 and 8.5 for the learning-problem and classification connections. |
+
+## 5 Glossary
+
+- **Classification and class:** Predicting a category; a class is one possible category, such as healthy or high stress. Multiclass classification has more than two possible categories.
+- **Predictor or feature:** An input measurement or category the model may use to make a prediction. The target or label is the answer the model learns to predict.
+- **Synthetic data:** Records created by a simulation or generation rules rather than collected as independent real-world observations.
+- **Model class:** A family of possible prediction rules, such as logistic regression or decision trees. Fitting chooses a particular rule within that family.
+- **Decision tree and nonlinear model:** A decision tree follows feature-based questions to assign records to prediction regions. Its combined boundaries can represent relationships that a single linear class boundary cannot.
+- **Logistic regression:** A classifier that combines weighted inputs into class scores and converts those scores into probabilities. Multiclass softmax logistic regression has linear boundaries between classes in its transformed input space.
+- **Regularization:** An extra constraint or penalty used during fitting to discourage overly flexible or large-parameter solutions.
+- **L2 regularization:** A penalty proportional to the sum of squared weights. It discourages large weights; in this project the intercepts are not penalized.
+- **Cross-entropy or log loss:** The average negative logarithm of the probability assigned to the true class. Lower is better; confidently assigning very little probability to the correct answer is penalized heavily.
+- **Objective or loss function:** The numerical quantity fitting tries to minimize. Here the logistic objective combines cross-entropy with an L2 penalty.
+- **Optimizer or solver:** The algorithm that searches for parameters that reduce the objective.
+- **L-BFGS:** Limited-memory Broyden–Fletcher–Goldfarb–Shanno, an optimizer that uses recent slope information to approximate how the objective curves and choose parameter updates without storing a full curvature matrix.
+- **Precision:** For one class, the fraction of records predicted as that class that actually belong to it.
+- **Recall:** For one class, the fraction of records truly in that class that the model identifies correctly.
+- **F1 score:** The harmonic mean of precision and recall: `2 * precision * recall / (precision + recall)`. This project records undefined class scores as zero.
+- **Macro F1:** Calculate F1 separately for each of the three classes, then take their unweighted average. It is not F1 calculated from averaged precision and recall.
+- **Accuracy:** The fraction of all predictions that are correct, regardless of class.
+- **Minority class:** A class represented by fewer records than the others; healthy is the smallest class here.
+- **Threshold:** A cutoff used to make a decision from a score or probability. The project uses the largest-probability class rather than adding a special stress cutoff.
+- **Target leakage:** Letting information related to the answer enter fitting or prediction when it should not be available for the intended task, making evaluation misleadingly favorable.

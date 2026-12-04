@@ -36,3 +36,25 @@ Packaging the complete pipeline with metadata turns the model into a repeatable 
 | [Example input](../../examples/plant_measurements.csv) and [saved output](../../reports/inference_example_predictions.csv) | Valid input without labels/ID and its exact prediction. |
 | [Verifier](../../src/verify_inference.py) and [evidence](../../reports/inference_verification.json) | Fresh-process exact-match and offline checks. |
 | [Inference tests](../../tests/test_predict.py) | Input handling, artifact integrity, ignored extras, and output-overwrite protection. |
+
+## 5 Glossary
+
+- **Inference:** Applying an already fitted model to inputs to obtain predictions, without learning new model parameters.
+- **CLI:** Command-line interface, the way to run the prediction tool with arguments in a terminal.
+- **API:** Application programming interface; here, Python functions that other code can call to load the model and predict rows.
+- **CSV:** Comma-separated values, a text table whose header names the input columns.
+- **JSON:** JavaScript Object Notation, a text format for named fields, lists, and nested records; it stores the adjacent model metadata.
+- **Frozen pipeline or bundle:** The saved preprocessing/classifier object, together with its metadata, used without refitting.
+- **Metadata:** Information describing the saved model, including feature names, classes, versions, fitting settings, and checksums.
+- **SHA-256:** A file-fingerprint algorithm used to detect whether the saved model's bytes differ from those recorded in metadata.
+- **Serialization and deserialization:** Saving a fitted software object and reconstructing it from the saved representation. Deserialization is the loading direction.
+- **Runtime:** The interpreter and software packages actually executing the inference code.
+- **Input contract:** The required columns, accepted value types, and defined handling of missing or invalid values.
+- **Imputation, median, and mode:** Filling missing values using the saved numeric middle value or most frequent category learned during training.
+- **One-hot encoding and unseen category:** Categories become separate indicator columns. A value absent from fitting is unseen; the selected encoder ignores it by producing zeros for that field's learned indicators.
+- **Parsed row:** A measurement row recognized by the CSV reader. Its output row number refers to parsed rows, not every physical line of the file.
+- **Argmax:** Returning the class with the largest predicted probability, using the estimator's existing tie rule.
+- **Fresh process or subprocess:** A newly started program with its own memory, used here to verify that loading and prediction do not depend on the parent process's variables.
+- **Fitted state:** Learned values such as medians, scaling statistics, encoder categories, and tree splits that must remain unchanged during prediction.
+- **Calibration:** Agreement of probabilities with real observed class frequencies. Probabilities summing to one is necessary for a forecast but does not establish calibration.
+- **Artifact integrity:** Agreement between a saved object's recorded identity and its current bytes and settings; it is different from scientific or diagnostic validity.

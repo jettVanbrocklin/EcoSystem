@@ -36,3 +36,23 @@ Saved memberships make comparisons fair: preprocessing, fixed models, and tuning
 | [Split tests](../../tests/test_splits.py) | Rejection of overlap/conflicts and verification of deterministic boundaries. |
 
 [Assignment 3](../../Assigments/assignment_3_3.py), Q5, and lecture Section 6.8.1 explain the optimism caused by selecting models on evaluation data.
+
+## 5 Glossary
+
+- **Predictor or feature:** A field supplied to the model as input. The target or label is the class the model is meant to predict.
+- **Numeric and categorical fields:** Numeric fields contain measurements; categorical fields contain group names such as habitat or season.
+- **Schema:** The declared column structure and types of the table.
+- **Allowlist:** An explicit list of permitted inputs. Fields outside the list are excluded even if they appear in the raw table.
+- **Target leakage:** Allowing answer-related information, such as the separate health score, to influence a model that is supposed to predict from measurements.
+- **Preprocessing:** Transformations applied before the classifier, such as filling missing values or scaling measurements. Learning their settings from evaluation data can also leak information.
+- **Record ID:** A row identifier used for tracing records. It does not establish that each row represents a different persistent plant.
+- **Duplicate and conflicting labels:** Duplicate predictor rows have identical inputs; conflicting labels occur when identical inputs have different target labels.
+- **Stratified split:** A split designed to approximately retain each class's proportion in the resulting partitions.
+- **Development training and validation:** The 1,600 rows used for a development model's fitting and the separate 400 rows used to check it. Both come from the provided training table.
+- **Test set:** The separate 500 records reserved for evaluation after model choices are frozen.
+- **Membership:** The saved assignment of each record to a particular data partition.
+- **Disjoint:** Having no shared records. The fitting and validation memberships must be disjoint within a split.
+- **Deterministic:** Producing the same result from the same inputs and settings under the recorded execution conditions.
+- **Hash binding:** Recording fingerprints that tie a derived split or result to specific source-file bytes.
+- **Temporal or grouped split:** Separating data by time or by an entity such as plant identity, instead of randomly assigning individual rows.
+- **Evaluation optimism:** A score that overstates performance on fresh data because development choices were influenced by the records being evaluated.

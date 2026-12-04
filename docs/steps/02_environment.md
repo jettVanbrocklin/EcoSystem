@@ -39,3 +39,24 @@ This is the foundation for the fresh-process and fresh-kernel checks in Step 13.
 | [Ignore rules](../../.gitignore) | Which local/generated files are excluded from checkpoints. |
 
 Lecture Appendix C.3 and C.6–C.7 in [the course notes](../../documents/COE379L_lecture_notes%20%281%29.pdf) provide the precision, reproducibility, and local-execution background.
+
+## 5 Glossary
+
+- **CPU:** Central processing unit, the computer's general-purpose processor. This workflow does not require a dedicated graphics processor for training.
+- **Interpreter:** The program that executes Python code. Selecting a different interpreter can also select a different set of installed packages.
+- **Virtual environment:** A separate Python installation context with its own packages, helping keep one project's dependencies apart from other software.
+- **Package or library:** Reusable software imported by the project. A dependency is a package the project needs to run.
+- **Pinned version:** An explicitly fixed package version, rather than an instruction to install whichever version is newest.
+- **Dependency compatibility and pip check:** Compatibility means installed package requirements agree. `pip check` checks those declared requirements; it does not prove the project itself is correct.
+- **Jupyter notebook:** A document containing executable code cells, explanatory text, and saved outputs.
+- **Kernel:** The running process that executes notebook cells and holds their variables. A fresh kernel starts without variables left over from an earlier run.
+- **Metadata:** Descriptive information about an experiment, such as its interpreter, package versions, seeds, and capture time.
+- **Package snapshot and lockfile:** A snapshot lists what was installed in an environment. A lockfile is intended to specify a resolved dependency installation; this project's full snapshot is an audit record, not a cross-platform lockfile.
+- **Random seed:** A starting value for a pseudorandom generator. Passing the same seed helps repeat random choices under the same software and execution conditions.
+- **Bootstrap seed:** The seed controlling the later resampling procedure used to estimate metric uncertainty.
+- **NumPy and scikit-learn:** NumPy provides numerical arrays and operations; scikit-learn provides modeling, preprocessing, and evaluation tools.
+- **JAX and Optax:** An alternative numerical/automatic-differentiation system and an optimization library commonly used with it. They were optional and deferred here.
+- **Artifact:** A saved product of the workflow, such as a fitted model or generated result file.
+- **Cache:** Temporary or reusable intermediate files that speed work but are not the authoritative project inputs or results.
+- **Git and ignore rules:** Git records file-version checkpoints. Ignore rules keep selected local/generated files from being added through ordinary Git staging.
+- **Reproducibility:** The ability to repeat the documented computation and recover the expected results under the recorded conditions.

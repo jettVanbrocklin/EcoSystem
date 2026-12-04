@@ -40,3 +40,27 @@ Comparing linear and nonlinear models also reveals whether different decision st
 | [Metric implementation](../../src/evaluate.py) and [metric tests](../../tests/test_evaluate.py) | Explicit class ordering, zero-division conventions, and log-loss alignment. |
 
 [Assignment 3](../../Assigments/assignment_3_3.py), Q1 and Q10–Q12, supplies the generalization and classification background.
+
+## 5 Glossary
+
+- **Baseline or reference model:** A simple, clearly specified model used to judge whether a more elaborate model adds value.
+- **CSV and JSON:** CSV stores tabular rows and columns; JSON stores named fields, lists, and nested records. They hold the compact comparison table and detailed results, respectively.
+- **Hard-majority classifier:** A model that always predicts the most common fitting class and gives it probability one.
+- **Prior-probability classifier:** Here, a model that returns the fitting-set class proportions for every input. These are empirical frequencies, not a separately specified Bayesian prior distribution.
+- **Logistic regression:** A model that converts weighted input scores into class probabilities; its class boundaries are linear in the transformed predictors.
+- **Multinomial:** Modeling several mutually exclusive classes together, as in this three-class version of logistic regression.
+- **L2 regularization:** Adding a penalty proportional to the sum of squared model weights, discouraging unnecessarily large weights.
+- **C:** The logistic model's inverse regularization-strength setting. Smaller C means stronger regularization; C=1 is the fixed initial reference here.
+- **Cross-entropy or log loss:** Average negative log probability assigned to the true class. Lower is better, with large penalties for confident mistakes.
+- **L-BFGS:** Limited-memory Broyden–Fletcher–Goldfarb–Shanno, an iterative optimizer that approximates objective curvature using recent parameter and slope information.
+- **Convergence and iteration:** An iteration is one optimizer update; convergence means a specified stopping condition has been met, not proof of predictive usefulness.
+- **Decision tree, depth, and leaf:** A tree routes inputs through questions about features. Depth limits the number of splits along a route; a leaf is a final region that supplies a prediction.
+- **Gini impurity:** A measure of class mixture, `1 - sum_k p_k^2`, where p_k is a class fraction in a node. A node containing one class has impurity zero.
+- **Greedy fitting:** Choosing the best available split at the current stage without searching all possible complete trees.
+- **Accuracy:** The fraction of all predictions that are correct.
+- **Precision and recall:** For one class, precision is the fraction of its predictions that are correct; recall is the fraction of its true records that are found.
+- **F1 and macro F1:** F1 is `2 * precision * recall / (precision + recall)` for one class. Macro F1 is the unweighted average of the three class F1 scores, with undefined scores set to zero here.
+- **Confusion matrix:** A table counting true-class versus predicted-class combinations. This project uses true classes on rows and predictions on columns.
+- **Numerical clipping:** Replacing extreme probabilities with small finite bounds for a calculation. It makes log loss finite for zero true-class probabilities; it does not fix the forecast.
+- **Hyperparameter tuning:** Comparing settings chosen before fitting, such as C or tree depth, using development results.
+- **Generalization gap:** The difference between fitting-set and held-out performance, used as a diagnostic of how well learned behavior transfers beyond fitting rows.

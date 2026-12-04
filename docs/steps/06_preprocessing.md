@@ -37,3 +37,24 @@ Standardization is particularly useful for logistic regression's conditioning an
 | [Pipeline tests](../../tests/test_pipeline.py) | Leakage boundaries, fold refitting, input handling, and serialization checks. |
 | [Audit notebook](../../notebooks/01_data_audit.ipynb) | Executed preprocessing verification. |
 | [Intermediate preprocessor](../../models/development_preprocessor.joblib) | Local preprocessing-only artifact; it must not be reused as a prefitted transformer across CV folds. |
+
+## 5 Glossary
+
+- **Preprocessing:** Operations that turn raw predictor fields into the numeric representation passed to a classifier.
+- **Pipeline:** A single ordered object that applies transformations and then, when included, the classifier. Fitting it learns the stages together on the permitted rows.
+- **ColumnTransformer:** A scikit-learn component that applies different transformations to specified column groups and combines their outputs.
+- **Allowlist:** The explicit set of predictor columns that may pass through the pipeline; labels, IDs, and other extras are dropped.
+- **Imputation:** Filling missing entries according to a rule learned from fitting data.
+- **Median and mode:** The median is the middle value in sorted numeric data; the mode is the most frequent value or category.
+- **Standardization:** Subtracting a fitting-set mean and dividing by a fitting-set scale. This puts differently measured numeric inputs on more comparable scales.
+- **One-hot encoding:** Representing a categorical value using separate zero/one columns for the categories learned during fitting.
+- **Unknown category:** A value not seen when the encoder was fitted. With the chosen encoder setting, it produces zeros across that field's learned category columns.
+- **Fit versus transform:** Fitting learns settings such as means, medians, and categories. Transforming applies those saved settings without learning them again.
+- **Classifier clone:** A fresh estimator with the same configured settings but without the original estimator's fitted state.
+- **Cross-validation or CV:** Repeatedly fitting and checking a candidate on different partitions of development data. Each fold is one fitting/check partition pair.
+- **Preprocessing leakage:** Using validation/test rows to learn transformation settings, letting evaluation data influence model construction.
+- **Conditioning:** How sensitive an optimization problem is to parameter changes and numerical scale. Poorly scaled inputs can make optimization harder.
+- **Regularization:** A penalty or constraint intended to control the fitted solution's complexity, such as discouraging large logistic weights.
+- **Probability-column alignment:** Reordering probability outputs so each column consistently refers to the same named class across estimators and metrics.
+- **Log loss:** The mean negative logarithm of true-class probabilities; assigning probabilities to the wrong class columns would make this measure incorrect.
+- **Serialization:** Saving a fitted object to a file so it can be loaded with its learned settings intact.

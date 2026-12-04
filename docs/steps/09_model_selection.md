@@ -34,3 +34,24 @@ Cross-validation checks candidates on multiple fitting/check partitions, but it 
 | [Search CSV](../../reports/model_selection.csv) and [full JSON](../../reports/model_selection.json) | All candidates, fold metrics/memberships, settings, warnings, and hashes. |
 | [Selection notebook](../../notebooks/02c_model_selection.ipynb) and [tests](../../tests/test_selection.py) | Executed search and checks of boundedness and tie-rule behavior. |
 | [Selected development pipeline](../../models/selected_development_pipeline.joblib) | Local model fitted on 1,600 rows; distinct from the later all-training final model. |
+
+## 5 Glossary
+
+- **Hyperparameter:** A setting fixed before a fit, such as logistic C, tree depth, or minimum leaf size. Learned weights and split thresholds are fitted parameters instead.
+- **Candidate or configuration:** One specific combination of model family and hyperparameter settings being compared.
+- **Search grid:** The declared set of setting combinations to evaluate, rather than an open-ended sequence of experiments.
+- **CSV and JSON:** Formats for a tabular text summary and structured named/nested records, respectively; the detailed JSON preserves fold-level results as well as aggregate scores.
+- **C and L2 regularization:** C controls the inverse strength of the logistic penalty on squared weights. Smaller C means stronger regularization.
+- **Tree depth and minimum leaf size:** Limits on the number of successive splits and the minimum fitting records allowed in each final region of the tree.
+- **Class weighting:** Changing how much different classes contribute to fitting. Balanced weighting uses weights inversely related to each class's frequency in that fit's data.
+- **Stratified cross-validation or CV:** Repeated fitting/checking on folds whose class proportions approximately match the development data. Five-fold CV holds out a different fifth each time.
+- **Fold:** One pairing of fitting rows with rows held out for checking during cross-validation.
+- **Macro F1:** The unweighted mean of per-class F1 scores. Each F1 is the harmonic mean of precision and recall: correct predictions among a class's predictions and among its true records, respectively.
+- **Mean and fold SD:** The mean averages the five fold scores; the standard deviation describes their spread. Because fold fits overlap, this SD is not a confidence interval.
+- **Tolerance and simplicity rule:** A predeclared allowance of 0.005 below the best mean CV macro F1, followed by the fixed preference for simpler eligible configurations.
+- **Log loss:** Average negative log probability of the true class. It assesses probability forecasts rather than only the winning label; lower is better.
+- **Development validation versus test:** Validation helps inspect development choices. The separate test set remains reserved until settings are frozen.
+- **Argmax:** Selecting the class with the largest predicted probability, using the estimator's existing tie behavior.
+- **Calibration:** Agreement between predicted probabilities and observed frequencies. A calibration method would adjust probability forecasts; none was added here.
+- **Bounded computation:** A fixed limit on candidates and fits. Here the declared search requires 132 fits and is not expanded after scores are seen.
+- **Provenance:** Recorded data, split, software, setting, and artifact information that ties results to a particular experiment.
